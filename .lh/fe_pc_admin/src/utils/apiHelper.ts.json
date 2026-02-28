@@ -1,0 +1,46 @@
+{
+    "sourceFile": "fe_pc_admin/src/utils/apiHelper.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 7,
+            "patches": [
+                {
+                    "date": 1766494654739,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766494756174,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,14 +1,21 @@\n import { getToken } from '../services/authService';\n \n const API_BASE_URL = '/api/v1';\n \n+// Định nghĩa kiểu cho headers với các trường tùy chọn\n+type CustomHeaders = HeadersInit & {\n+  'Content-Type'?: string;\n+  'Authorization'?: string;\n+  [key: string]: string | undefined;\n+};\n+\n /**\n  * Tạo headers với Authorization token\n  */\n-export const createAuthHeaders = (): HeadersInit => {\n+export const createAuthHeaders = (): CustomHeaders => {\n   const token = getToken();\n-  const headers: HeadersInit = {\n+  const headers: CustomHeaders = {\n     'Content-Type': 'application/json',\n   };\n \n   if (token) {\n"
+                },
+                {
+                    "date": 1766494764852,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -29,9 +29,9 @@\n  * Fetch wrapper với token tự động\n  */\n export const apiFetch = async (url: string, options: RequestInit = {}): Promise<Response> => {\n   const token = getToken();\n-  const headers: HeadersInit = {\n+  const headers: CustomHeaders = {\n     'Content-Type': 'application/json',\n     ...options.headers,\n   };\n \n@@ -88,18 +88,18 @@\n  */\n export const handleApiResponse = async (response: Response): Promise<any> => {\n   if (!response.ok) {\n     let errorMessage = `HTTP error! status: ${response.status}`;\n-    \n+\n     try {\n       const errorData = await response.json();\n       if (errorData.message) {\n         errorMessage = errorData.message;\n       }\n     } catch (e) {\n       // Ignore JSON parsing errors\n     }\n-    \n+\n     throw new Error(errorMessage);\n   }\n \n   return response.json();\n"
+                },
+                {
+                    "date": 1766494770653,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,21 +1,14 @@\n import { getToken } from '../services/authService';\n \n const API_BASE_URL = '/api/v1';\n \n-// Định nghĩa kiểu cho headers với các trường tùy chọn\n-type CustomHeaders = HeadersInit & {\n-  'Content-Type'?: string;\n-  'Authorization'?: string;\n-  [key: string]: string | undefined;\n-};\n-\n /**\n  * Tạo headers với Authorization token\n  */\n-export const createAuthHeaders = (): CustomHeaders => {\n+export const createAuthHeaders = (): Record<string, string> => {\n   const token = getToken();\n-  const headers: CustomHeaders = {\n+  const headers: Record<string, string> = {\n     'Content-Type': 'application/json',\n   };\n \n   if (token) {\n"
+                },
+                {
+                    "date": 1766494792683,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -22,11 +22,11 @@\n  * Fetch wrapper với token tự động\n  */\n export const apiFetch = async (url: string, options: RequestInit = {}): Promise<Response> => {\n   const token = getToken();\n-  const headers: CustomHeaders = {\n+  const headers: Record<string, string> = {\n     'Content-Type': 'application/json',\n-    ...options.headers,\n+    ...(options.headers as Record<string, string> || {}),\n   };\n \n   if (token) {\n     headers['Authorization'] = `Bearer ${token}`;\n"
+                },
+                {
+                    "date": 1766496098352,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,8 @@\n import { getToken } from '../services/authService';\n \n-const API_BASE_URL = '/api/v1';\n+// Không cần API_BASE_URL ở đây vì chúng ta sẽ sử dụng URL tương đối\n+// const API_BASE_URL = '/api/v1';\n \n /**\n  * Tạo headers với Authorization token\n  */\n"
+                },
+                {
+                    "date": 1766561553263,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -32,14 +32,18 @@\n   if (token) {\n     headers['Authorization'] = `Bearer ${token}`;\n   }\n \n-  const fetchOptions: RequestInit = {\n+  const fetchOptions: RequestInit & { credentials?: RequestCredentials } = {\n     ...options,\n     headers,\n+    credentials: 'include' as RequestCredentials, // This is required to send cookies with the request\n   };\n \n-  return fetch(url, fetchOptions);\n+  // Ensure we're using the correct base URL for API requests\n+  const apiUrl = url.startsWith('http') ? url : `${process.env.REACT_APP_API_URL || ''}${url}`;\n+\n+  return fetch(apiUrl, fetchOptions);\n };\n \n /**\n  * GET request với token\n"
+                },
+                {
+                    "date": 1766561808447,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -32,18 +32,14 @@\n   if (token) {\n     headers['Authorization'] = `Bearer ${token}`;\n   }\n \n-  const fetchOptions: RequestInit & { credentials?: RequestCredentials } = {\n+  const fetchOptions: RequestInit = {\n     ...options,\n     headers,\n-    credentials: 'include' as RequestCredentials, // This is required to send cookies with the request\n   };\n \n-  // Ensure we're using the correct base URL for API requests\n-  const apiUrl = url.startsWith('http') ? url : `${process.env.REACT_APP_API_URL || ''}${url}`;\n-\n-  return fetch(apiUrl, fetchOptions);\n+  return fetch(url, fetchOptions);\n };\n \n /**\n  * GET request với token\n"
+                }
+            ],
+            "date": 1766494654739,
+            "name": "Commit-0",
+            "content": "import { getToken } from '../services/authService';\n\nconst API_BASE_URL = '/api/v1';\n\n/**\n * Tạo headers với Authorization token\n */\nexport const createAuthHeaders = (): HeadersInit => {\n  const token = getToken();\n  const headers: HeadersInit = {\n    'Content-Type': 'application/json',\n  };\n\n  if (token) {\n    headers['Authorization'] = `Bearer ${token}`;\n  }\n\n  return headers;\n};\n\n/**\n * Fetch wrapper với token tự động\n */\nexport const apiFetch = async (url: string, options: RequestInit = {}): Promise<Response> => {\n  const token = getToken();\n  const headers: HeadersInit = {\n    'Content-Type': 'application/json',\n    ...options.headers,\n  };\n\n  if (token) {\n    headers['Authorization'] = `Bearer ${token}`;\n  }\n\n  const fetchOptions: RequestInit = {\n    ...options,\n    headers,\n  };\n\n  return fetch(url, fetchOptions);\n};\n\n/**\n * GET request với token\n */\nexport const apiGet = (url: string, options: RequestInit = {}): Promise<Response> => {\n  return apiFetch(url, { ...options, method: 'GET' });\n};\n\n/**\n * POST request với token\n */\nexport const apiPost = (url: string, data?: any, options: RequestInit = {}): Promise<Response> => {\n  return apiFetch(url, {\n    ...options,\n    method: 'POST',\n    body: data ? JSON.stringify(data) : undefined,\n  });\n};\n\n/**\n * PUT request với token\n */\nexport const apiPut = (url: string, data?: any, options: RequestInit = {}): Promise<Response> => {\n  return apiFetch(url, {\n    ...options,\n    method: 'PUT',\n    body: data ? JSON.stringify(data) : undefined,\n  });\n};\n\n/**\n * DELETE request với token\n */\nexport const apiDelete = (url: string, options: RequestInit = {}): Promise<Response> => {\n  return apiFetch(url, { ...options, method: 'DELETE' });\n};\n\n/**\n * Xử lý response API và throw error khi cần\n */\nexport const handleApiResponse = async (response: Response): Promise<any> => {\n  if (!response.ok) {\n    let errorMessage = `HTTP error! status: ${response.status}`;\n    \n    try {\n      const errorData = await response.json();\n      if (errorData.message) {\n        errorMessage = errorData.message;\n      }\n    } catch (e) {\n      // Ignore JSON parsing errors\n    }\n    \n    throw new Error(errorMessage);\n  }\n\n  return response.json();\n};\n"
+        }
+    ]
+}

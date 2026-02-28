@@ -1,0 +1,18 @@
+{
+    "sourceFile": "fe_pc_admin/src/index.css",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1766472927941,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1766472927941,
+            "name": "Commit-0",
+            "content": "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n* {\n  font-family: 'Inter', sans-serif;\n}\n\n.scrollbar-thin::-webkit-scrollbar {\n  width: 6px;\n}\n\n.scrollbar-thin::-webkit-scrollbar-track {\n  background: #f1f1f1;\n}\n\n.scrollbar-thin::-webkit-scrollbar-thumb {\n  background: #ccc;\n  border-radius: 3px;\n}\n\n.scrollbar-thin::-webkit-scrollbar-thumb:hover {\n  background: #999;\n}\n\nbody {\n  @apply bg-gray-100 text-gray-900;\n}\n\n/* Login Page Animations */\n.bg-grid {\n  background-image:\n    linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px),\n    linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px);\n  background-size: 60px 60px;\n}\n\n.animate-float {\n  animation: float 6s ease-in-out infinite;\n}\n\n.animate-float-delayed {\n  animation: float 6s ease-in-out infinite;\n  animation-delay: -3s;\n}\n\n@keyframes float {\n\n  0%,\n  100% {\n    transform: translateY(0px);\n  }\n\n  50% {\n    transform: translateY(-20px);\n  }\n}\n\n.animate-pulse-slow {\n  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;\n}\n\n@keyframes shake {\n\n  0%,\n  100% {\n    transform: translateX(0);\n  }\n\n  10%,\n  30%,\n  50%,\n  70%,\n  90% {\n    transform: translateX(-5px);\n  }\n\n  20%,\n  40%,\n  60%,\n  80% {\n    transform: translateX(5px);\n  }\n}\n\n.animate-shake {\n  animation: shake 0.5s ease-in-out;\n}"
+        }
+    ]
+}

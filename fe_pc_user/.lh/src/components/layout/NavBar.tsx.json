@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/components/layout/NavBar.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764730171749,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764730171749,
+            "name": "Commit-0",
+            "content": "import React from 'react';\nimport { Menu, Zap } from 'lucide-react';\nimport { Link } from 'react-router-dom';\nimport { Container } from './Container';\nimport { mockCategories } from '@/data';\n\nexport const NavBar: React.FC = () => {\n  // Map the top-level nav items to existing mock category IDs\n  const navNames = ['PC Gaming', 'Laptop', 'Màn hình', 'Linh kiện', 'Gaming Gear', 'Phụ kiện'] as const;\n  const categories = navNames\n    .map((name) => mockCategories.find((c) => c.name === name))\n    .filter(Boolean) as { id: string; name: string }[];\n\n  const flashSale = mockCategories.find((c) => c.name === 'Flash Sale');\n\n  return (\n    <nav className=\"bg-gray-900 text-white\">\n      <Container>\n        <div className=\"flex items-center gap-1 overflow-x-auto scrollbar-hide\">\n          <button className=\"flex items-center gap-2 bg-red-600 px-4 py-3 font-medium text-sm whitespace-nowrap\">\n            <Menu className=\"w-4 h-4\" />\n            Danh mục\n          </button>\n          {categories.map((category) => (\n            <Link\n              key={category.id}\n              to={`/categories/${category.id}`}\n              className=\"px-4 py-3 text-sm hover:text-red-400 transition whitespace-nowrap\"\n            >\n              {category.name}\n            </Link>\n          ))}\n          {flashSale && (\n            <Link\n              to={`/categories/${flashSale.id}`}\n              className=\"px-4 py-3 text-sm text-yellow-400 font-medium hover:text-yellow-300 transition whitespace-nowrap flex items-center gap-1\"\n            >\n              <Zap className=\"w-4 h-4\" />\n              Flash Sale\n            </Link>\n          )}\n        </div>\n      </Container>\n    </nav>\n  );\n};\n\n"
+        }
+    ]
+}

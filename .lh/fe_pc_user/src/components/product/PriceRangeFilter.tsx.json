@@ -1,0 +1,18 @@
+{
+    "sourceFile": "fe_pc_user/src/components/product/PriceRangeFilter.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1765523709957,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1765523709957,
+            "name": "Commit-0",
+            "content": "import React from 'react';\n\ninterface PriceRange {\n  label: string;\n  min?: number;\n  max?: number;\n}\n\nconst priceRanges: PriceRange[] = [\n  { label: 'Dưới 1 triệu', max: 999999 },\n  { label: '1 triệu - 2 triệu', min: 1000000, max: 1999999 },\n  { label: '2 triệu - 5 triệu', min: 2000000, max: 4999999 },\n  { label: '5 triệu - 7 triệu', min: 5000000, max: 6999999 },\n  { label: '7 triệu - 10 triệu', min: 7000000, max: 9999999 },\n  { label: '10 triệu - 15 triệu', min: 10000000, max: 14999999 },\n  { label: '15 triệu - 20 triệu', min: 15000000, max: 20000000 },\n  { label: 'Trên 20 triệu', min: 20000001 },\n];\n\ninterface PriceRangeFilterProps {\n  selectedRange: { min?: number; max?: number };\n  onRangeChange: (range: { min?: number; max?: number }) => void;\n}\n\nexport const PriceRangeFilter: React.FC<PriceRangeFilterProps> = ({ selectedRange, onRangeChange }) => {\n  const handleRangeClick = (range: PriceRange) => {\n    if (selectedRange.min === range.min && selectedRange.max === range.max) {\n      onRangeChange({ min: undefined, max: undefined });\n    } else {\n      onRangeChange({ min: range.min, max: range.max });\n    }\n  };\n\n  return (\n    <div className=\"flex items-center flex-wrap gap-2\">\n      <span className=\"font-medium mr-2\">Khoảng giá:</span>\n      {priceRanges.map((range) => {\n        const isActive = selectedRange.min === range.min && selectedRange.max === range.max;\n        return (\n          <button\n            key={range.label}\n            onClick={() => handleRangeClick(range)}\n            className={`px-3 py-1.5 text-sm border rounded-md transition ${isActive\n                ? 'bg-red-500 text-white border-red-500'\n                : 'bg-white hover:border-red-500'\n              }`}\n          >\n            {range.label}\n          </button>\n        );\n      })}\n    </div>\n  );\n};\n"
+        }
+    ]
+}

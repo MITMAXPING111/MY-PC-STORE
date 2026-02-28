@@ -1,0 +1,22 @@
+{
+    "sourceFile": "be_pc/src/main/java/com/techpc/security/JwtService.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1766479300632,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766479316142,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -63,8 +63,9 @@\n \n     private Claims extractAllClaims(String token) {\n         return Jwts.parser()\n                 .setSigningKey(getSigningKey())\n+                .build()\n                 .parseClaimsJws(token)\n                 .getBody();\n     }\n }\n"
+                }
+            ],
+            "date": 1766479300632,
+            "name": "Commit-0",
+            "content": "package com.techpc.security;\n\nimport java.security.Key;\nimport java.util.Date;\nimport java.util.function.Function;\n\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.stereotype.Service;\n\nimport io.jsonwebtoken.Claims;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.SignatureAlgorithm;\nimport io.jsonwebtoken.io.Decoders;\nimport io.jsonwebtoken.security.Keys;\n\n@Service\npublic class JwtService {\n\n    @Value(\"${jwt.signerKey:techpc-secret-key-please-change}\")\n    private String signerKey;\n\n    @Value(\"${jwt.valid-duration:86400}\") // 1 day default\n    private long validDuration;\n\n    private Key getSigningKey() {\n        byte[] keyBytes = Decoders.BASE64.decode(signerKey);\n        return Keys.hmacShaKeyFor(keyBytes);\n    }\n\n    public String extractUsername(String token) {\n        return extractClaim(token, Claims::getSubject);\n    }\n\n    public Date extractExpiration(String token) {\n        return extractClaim(token, Claims::getExpiration);\n    }\n\n    public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {\n        final Claims claims = extractAllClaims(token);\n        return claimsResolver.apply(claims);\n    }\n\n    public String generateToken(UserDetails userDetails) {\n        Date now = new Date();\n        Date expiry = new Date(now.getTime() + (validDuration * 1000));\n        return Jwts.builder()\n                .setSubject(userDetails.getUsername())\n                .setIssuedAt(now)\n                .setExpiration(expiry)\n                .signWith(getSigningKey(), SignatureAlgorithm.HS256)\n                .compact();\n    }\n\n    public boolean isTokenValid(String token, UserDetails userDetails) {\n        final String username = extractUsername(token);\n        return username.equals(userDetails.getUsername()) && !isTokenExpired(token);\n    }\n\n    private boolean isTokenExpired(String token) {\n        return extractExpiration(token).before(new Date());\n    }\n\n    private Claims extractAllClaims(String token) {\n        return Jwts.parser()\n                .setSigningKey(getSigningKey())\n                .parseClaimsJws(token)\n                .getBody();\n    }\n}\n\n"
+        }
+    ]
+}

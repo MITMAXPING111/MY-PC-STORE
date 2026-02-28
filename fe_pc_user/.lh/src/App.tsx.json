@@ -1,0 +1,38 @@
+{
+    "sourceFile": "src/App.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 5,
+            "patches": [
+                {
+                    "date": 1764689709140,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764689726756,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -23,9 +23,10 @@\n \n         <main className=\"flex-1\">\n           <Routes>\n             <Route path=\"/\" element={<HomePage />} />\n-            {/* Add more routes here */}\n+            <Route path=\"/products\" element={<ProductListPage />} />\n+            <Route path=\"/category/:categorySlug\" element={<ProductListPage />} />\n           </Routes>\n         </main>\n \n         <Footer />\n"
+                },
+                {
+                    "date": 1764690028538,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,9 +4,8 @@\n import { Header } from '@/components/layout/Header';\n import { Footer } from '@/components/layout/Footer';\n import { FloatingContact } from '@/components/layout/FloatingContact';\n import { HomePage } from '@/pages/HomePage';\n-import { ProductListPage } from '@/pages/ProductListPage';\n import { useUserStore } from '@/store/user.store';\n \n function App() {\n   const checkAuth = useUserStore((state) => state.checkAuth);\n@@ -23,10 +22,9 @@\n \n         <main className=\"flex-1\">\n           <Routes>\n             <Route path=\"/\" element={<HomePage />} />\n-            <Route path=\"/products\" element={<ProductListPage />} />\n-            <Route path=\"/category/:categorySlug\" element={<ProductListPage />} />\n+            {/* Add more routes here */}\n           </Routes>\n         </main>\n \n         <Footer />\n"
+                },
+                {
+                    "date": 1764730235369,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,8 +5,9 @@\n import { Footer } from '@/components/layout/Footer';\n import { FloatingContact } from '@/components/layout/FloatingContact';\n import { HomePage } from '@/pages/HomePage';\n import { useUserStore } from '@/store/user.store';\n+import { CategoryPage } from '@/pages/CategoryPage';\n \n function App() {\n   const checkAuth = useUserStore((state) => state.checkAuth);\n \n@@ -22,9 +23,9 @@\n \n         <main className=\"flex-1\">\n           <Routes>\n             <Route path=\"/\" element={<HomePage />} />\n-            {/* Add more routes here */}\n+            <Route path=\"/categories/:id\" element={<CategoryPage />} />\n           </Routes>\n         </main>\n \n         <Footer />\n"
+                },
+                {
+                    "date": 1764731428460,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,8 +6,12 @@\n import { FloatingContact } from '@/components/layout/FloatingContact';\n import { HomePage } from '@/pages/HomePage';\n import { useUserStore } from '@/store/user.store';\n import { CategoryPage } from '@/pages/CategoryPage';\n+import { BuildPCPage } from '@/pages/BuildPCPage';\n+import { WishlistPage } from '@/pages/WishlistPage';\n+import { CartPage } from '@/pages/CartPage';\n+import { AccountPage } from '@/pages/AccountPage';\n \n function App() {\n   const checkAuth = useUserStore((state) => state.checkAuth);\n \n"
+                },
+                {
+                    "date": 1764731501866,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -28,8 +28,12 @@\n         <main className=\"flex-1\">\n           <Routes>\n             <Route path=\"/\" element={<HomePage />} />\n             <Route path=\"/categories/:id\" element={<CategoryPage />} />\n+            <Route path=\"/build-pc\" element={<BuildPCPage />} />\n+            <Route path=\"/wishlist\" element={<WishlistPage />} />\n+            <Route path=\"/cart\" element={<CartPage />} />\n+            <Route path=\"/account\" element={<AccountPage />} />\n           </Routes>\n         </main>\n \n         <Footer />\n"
+                }
+            ],
+            "date": 1764689709140,
+            "name": "Commit-0",
+            "content": "import React, { useEffect } from 'react';\nimport { BrowserRouter as Router, Routes, Route } from 'react-router-dom';\nimport { TopBar } from '@/components/layout/TopBar';\nimport { Header } from '@/components/layout/Header';\nimport { Footer } from '@/components/layout/Footer';\nimport { FloatingContact } from '@/components/layout/FloatingContact';\nimport { HomePage } from '@/pages/HomePage';\nimport { ProductListPage } from '@/pages/ProductListPage';\nimport { useUserStore } from '@/store/user.store';\n\nfunction App() {\n  const checkAuth = useUserStore((state) => state.checkAuth);\n\n  useEffect(() => {\n    checkAuth();\n  }, [checkAuth]);\n\n  return (\n    <Router>\n      <div className=\"flex flex-col min-h-screen bg-gray-50\">\n        <TopBar />\n        <Header />\n\n        <main className=\"flex-1\">\n          <Routes>\n            <Route path=\"/\" element={<HomePage />} />\n            {/* Add more routes here */}\n          </Routes>\n        </main>\n\n        <Footer />\n        <FloatingContact />\n      </div>\n    </Router>\n  );\n}\n\nexport default App;\n\n"
+        }
+    ]
+}

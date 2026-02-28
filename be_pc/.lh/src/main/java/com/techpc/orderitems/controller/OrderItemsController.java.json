@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/main/java/com/techpc/orderitems/controller/OrderItemsController.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1764768845289,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764768851186,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -71,5 +71,13 @@\n     public ResponseEntity<?> getTotal() {\n         ApiResponse<?> result = orderItemsService.getTotal();\n         return ResponseEntity.status(result.getStatusCode()).body(result);\n     }\n+\n+    @GetMapping(\"/search\")\n+    public ResponseEntity<?> search(@RequestParam String keyword) {\n+        OrderItemsSearchRequest request = new OrderItemsSearchRequest();\n+        request.setKeyword(keyword);\n+        ApiResponse<?> result = orderItemsService.search(request);\n+        return ResponseEntity.status(result.getStatusCode()).body(result);\n+    }\n }\n"
+                }
+            ],
+            "date": 1764768845289,
+            "name": "Commit-0",
+            "content": "package com.techpc.orderitems.controller;\n\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.*;\n\nimport com.techpc.orderitems.dto.request.OrderItemsAddRequest;\nimport com.techpc.orderitems.dto.request.OrderItemsPagingRequest;\nimport com.techpc.orderitems.dto.request.OrderItemsSearchRequest;\nimport com.techpc.orderitems.dto.request.OrderItemsUpdateRequest;\nimport com.techpc.orderitems.service.OrderItemsService;\nimport com.techpc.model.ApiResponse;\n\n@RestController\n@RequestMapping(\"/api/v1/order-items\")\npublic class OrderItemsController {\n\n    private final OrderItemsService orderItemsService;\n\n    public OrderItemsController(OrderItemsService orderItemsService) {\n        this.orderItemsService = orderItemsService;\n    }\n\n    @PostMapping\n    public ResponseEntity<?> add(@RequestBody OrderItemsAddRequest request) {\n        ApiResponse<?> result = orderItemsService.add(request);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @PutMapping(\"/{id}\")\n    public ResponseEntity<?> update(@PathVariable Long id, @RequestBody OrderItemsUpdateRequest request) {\n        request.setItemId(id);\n        ApiResponse<?> result = orderItemsService.update(request);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @DeleteMapping(\"/{id}\")\n    public ResponseEntity<?> delete(@PathVariable Long id) {\n        ApiResponse<?> result = orderItemsService.delete(id);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @GetMapping\n    public ResponseEntity<?> getAll() {\n        ApiResponse<?> result = orderItemsService.getAll();\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @GetMapping(\"/paging\")\n    public ResponseEntity<?> getAllPaging(@RequestParam(defaultValue = \"1\") Integer pageNumber,\n                                          @RequestParam(defaultValue = \"10\") Integer pageSize) {\n        OrderItemsPagingRequest request = new OrderItemsPagingRequest();\n        request.setPageNumber(pageNumber);\n        request.setPageSize(pageSize);\n        ApiResponse<?> result = orderItemsService.getAllPaging(request);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @GetMapping(\"/{id}\")\n    public ResponseEntity<?> getByID(@PathVariable Long id) {\n        ApiResponse<?> result = orderItemsService.getByID(id);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @GetMapping(\"/order/{orderId}\")\n    public ResponseEntity<?> getByOrderID(@PathVariable Long orderId) {\n        ApiResponse<?> result = orderItemsService.getByOrderID(orderId);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @GetMapping(\"/total\")\n    public ResponseEntity<?> getTotal() {\n        ApiResponse<?> result = orderItemsService.getTotal();\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n}\n\n"
+        }
+    ]
+}

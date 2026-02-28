@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=TechPC;encrypt=false;trustServerCertificate=true;
+    username: TechPc
+    password: "123456!"
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+  jackson:
+    default-property-inclusion: always
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: bacmyhospital@gmail.com
+    password: ifphlouhnoqsmdf
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+jwt:
+  signerKey: VRbbEOYf2OgJKYz6HO2CvZsQJkhr7WTv2jxlUzuoYUtFj7eeMWjaDXHkHvl1GRk4uRz3LrcBpW1qqXtZRVk5UA==
+  valid-duration: 3600 # in second
+  refreshable-duration: 36000 # in seconds
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html

@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/modules/home/BrandGrid.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764687266067,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764687266067,
+            "name": "Commit-0",
+            "content": "import React, { useEffect, useState } from 'react';\nimport { Container } from '@/components/layout/Container';\nimport { SectionTitle } from '@/components/common/SectionTitle';\nimport { BrandCard } from '@/components/brand/BrandCard';\nimport { Brand } from '@/types/brand';\nimport { brandService } from '@/services/brand.service';\nimport { mockBrands } from '@/data';\n\nexport const BrandGrid: React.FC = () => {\n  const [brands, setBrands] = useState<Brand[]>([]);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    const fetchBrands = async () => {\n      try {\n        // Try to fetch from API first\n        const data = await brandService.getAll();\n        setBrands(data.slice(0, 8));\n      } catch (error) {\n        console.error('Failed to fetch brands:', error);\n        // Fallback to mock data\n        setBrands(mockBrands.slice(0, 8));\n      } finally {\n        setLoading(false);\n      }\n    };\n\n    fetchBrands();\n  }, []);\n\n  if (loading) return <div>Loading...</div>;\n\n  return (\n    <section className=\"py-6\">\n      <Container>\n        <SectionTitle title=\"Thương hiệu nổi bật\" />\n        <div className=\"grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-3\">\n          {brands.map((brand) => (\n            <BrandCard key={brand.id} brand={brand} />\n          ))}\n        </div>\n      </Container>\n    </section>\n  );\n};\n\n"
+        }
+    ]
+}

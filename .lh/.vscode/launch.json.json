@@ -1,0 +1,18 @@
+{
+    "sourceFile": ".vscode/launch.json",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764842323204,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764842323204,
+            "name": "Commit-0",
+            "content": "{\r\n    \"configurations\": [\r\n        {\r\n            \"type\": \"java\",\r\n            \"name\": \"Spring Boot-TechpcApplication<techpc>\",\r\n            \"request\": \"launch\",\r\n            \"cwd\": \"${workspaceFolder}\",\r\n            \"mainClass\": \"com.techpc.TechpcApplication\",\r\n            \"projectName\": \"techpc\",\r\n            \"args\": \"\",\r\n            \"envFile\": \"${workspaceFolder}/.env\"\r\n        }\r\n    ]\r\n}"
+        }
+    ]
+}

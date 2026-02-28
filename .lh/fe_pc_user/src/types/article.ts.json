@@ -1,0 +1,34 @@
+{
+    "sourceFile": "fe_pc_user/src/types/article.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 4,
+            "patches": [
+                {
+                    "date": 1764842640009,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764853190955,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,6 @@\n export interface Article {\n-  id: number;\n+  articleId: number;\n   title: string;\n   slug?: string;\n   content: string;\n   excerpt?: string;\n"
+                },
+                {
+                    "date": 1764853340820,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,6 @@\n export interface Article {\n-  articleId: number;\n+  id: number;\n   title: string;\n   slug?: string;\n   content: string;\n   excerpt?: string;\n"
+                },
+                {
+                    "date": 1764853893267,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,10 +6,10 @@\n   excerpt?: string;\n   featuredImage?: string;\n   category: string;\n   author: string;\n-  createdAt: string;\n-  updatedAt: string;\n+  createdDate: string;\n+  updatedDate: string;\n   views?: number;\n   isPublished?: boolean;\n   storeId?: number;\n }\n"
+                },
+                {
+                    "date": 1764856336875,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -25,12 +25,11 @@\n   success: boolean;\n   message: string;\n   statusCode: number;\n   data: {\n-    content: Article[];\n-    totalElements: number;\n-    totalPages: number;\n-    currentPage: number;\n+    data: Article[];\n+    current: number;\n     pageSize: number;\n+    total: number;\n   };\n }\n \n"
+                }
+            ],
+            "date": 1764842640009,
+            "name": "Commit-0",
+            "content": "export interface Article {\n  id: number;\n  title: string;\n  slug?: string;\n  content: string;\n  excerpt?: string;\n  featuredImage?: string;\n  category: string;\n  author: string;\n  createdAt: string;\n  updatedAt: string;\n  views?: number;\n  isPublished?: boolean;\n  storeId?: number;\n}\n\nexport interface ArticlesResponse {\n  success: boolean;\n  message: string;\n  statusCode: number;\n  data: Article[] | Article;\n}\n\nexport interface ArticlesPagingResponse {\n  success: boolean;\n  message: string;\n  statusCode: number;\n  data: {\n    content: Article[];\n    totalElements: number;\n    totalPages: number;\n    currentPage: number;\n    pageSize: number;\n  };\n}\n\n"
+        }
+    ]
+}

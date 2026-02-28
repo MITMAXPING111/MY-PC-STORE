@@ -1,0 +1,18 @@
+{
+    "sourceFile": "fe_pc_user/src/services/auth.service.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764844179059,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764844179059,
+            "name": "Commit-0",
+            "content": "import api from './api';\nimport { AuthResponse, LoginRequest, RegisterRequest, User } from '@/types/user';\n\nexport const authService = {\n  login: async (credentials: LoginRequest) => {\n    const response = await api.post<AuthResponse>('/auth/login', credentials);\n    if (response.data.token) {\n      localStorage.setItem('token', response.data.token);\n    }\n    return response.data;\n  },\n\n  register: async (data: RegisterRequest) => {\n    const response = await api.post<AuthResponse>('/auth/register', data);\n    if (response.data.token) {\n      localStorage.setItem('token', response.data.token);\n    }\n    return response.data;\n  },\n\n  logout: () => {\n    localStorage.removeItem('token');\n  },\n\n  getCurrentUser: async () => {\n    // The token is automatically added by the interceptor in api.ts\n    const response = await api.get<User>('/auth/me');\n    return response.data;\n  },\n\n  updateProfile: async (user: Partial<User>) => {\n    const response = await api.put<User>('/auth/profile', user);\n    return response.data;\n  },\n};\n\n"
+        }
+    ]
+}

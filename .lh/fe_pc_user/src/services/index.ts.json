@@ -1,0 +1,26 @@
+{
+    "sourceFile": "fe_pc_user/src/services/index.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1764843835151,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764843896362,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,9 +3,9 @@\n export { brandService } from './brand.service';\n export { reviewService } from './review.service';\n export { orderService } from './order.service';\n export { authService } from './auth.service';\n-// export { articleService } from './article.service';\n+export { articleService } from './article.service';\n export { couponService } from './coupon.service';\n export { storeService } from './store.service';\n export { customerService } from './customer.service';\n export { promotionService } from './promotion.service';\n"
+                },
+                {
+                    "date": 1765525581615,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,5 +10,6 @@\n export { customerService } from './customer.service';\n export { promotionService } from './promotion.service';\n export { inventoryService } from './inventory.service';\n export { userService } from './user.service';\n+export { buildPCService } from './buildpc.service';\n \n"
+                }
+            ],
+            "date": 1764843835151,
+            "name": "Commit-0",
+            "content": "export { productService } from './product.service';\nexport { categoryService } from './category.service';\nexport { brandService } from './brand.service';\nexport { reviewService } from './review.service';\nexport { orderService } from './order.service';\nexport { authService } from './auth.service';\n// export { articleService } from './article.service';\nexport { couponService } from './coupon.service';\nexport { storeService } from './store.service';\nexport { customerService } from './customer.service';\nexport { promotionService } from './promotion.service';\nexport { inventoryService } from './inventory.service';\nexport { userService } from './user.service';\n\n"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "sourceFile": "be_pc/src/main/java/com/techpc/security/UserDetailsServiceImpl.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1766479628525,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766487064365,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -29,20 +29,25 @@\n             throw new UsernameNotFoundException(\"Không tìm thấy người dùng với username: \" + username);\n         }\n \n         @SuppressWarnings(\"unchecked\")\n-        Map<String, Object> userData = (Map<String, Object>) response.getData();\n+Map<String, Object> userData = (Map<String, Object>) response.getData();\n \n-        String storedUsername = (String) userData.get(\"username\");\n-        String passwordHash = (String) userData.get(\"passwordHash\");\n+String storedUsername = (String) userData.get(\"username\");\n+String passwordHash = (String) userData.get(\"passwordHash\");\n \n-        // Giả định rằng Stored Procedure trả về một trường tên là 'roleName'\n-        // Nếu tên trường khác hoặc là một danh sách, logic này cần được điều chỉnh\n-        String role = (String) userData.get(\"roleName\");\n-        if (role == null) {\n-            role = \"USER\"; // Gán quyền mặc định nếu không có\n-        }\n-        List<GrantedAuthority> authorities = Collections.singletonList(new SimpleGrantedAuthority(role));\n+// Lấy role từ database và chuẩn hóa\n+String role = (String) userData.get(\"role\");\n+if (role == null) {\n+    role = \"ROLE_USER\";\n+} else {\n+    // Chuyển về dạng ROLE_XXX và viết hoa toàn bộ\n+    role = \"ROLE_\" + role.toUpperCase();\n+}\n \n-        return new User(storedUsername, passwordHash, authorities);\n+List<GrantedAuthority> authorities = Collections.singletonList(\n+    new SimpleGrantedAuthority(role)\n+);\n+\n+return new User(storedUsername, passwordHash, authorities);\n     }\n }\n"
+                },
+                {
+                    "date": 1766487213263,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -36,17 +36,23 @@\n         String passwordHash = (String) userData.get(\"passwordHash\");\n \n         // Lấy role từ database và chuẩn hóa\n         String role = (String) userData.get(\"role\");\n+        System.out.println(\"Raw role from database: \" + role); // Log role thô từ database\n+\n         if (role == null) {\n             role = \"ROLE_USER\";\n         } else {\n             // Chuyển về dạng ROLE_XXX và viết hoa toàn bộ\n             role = \"ROLE_\" + role.toUpperCase();\n         }\n \n+        System.out.println(\"Final role after processing: \" + role); // Log role sau khi xử lý\n+\n         List<GrantedAuthority> authorities = Collections.singletonList(\n                 new SimpleGrantedAuthority(role));\n \n         return new User(storedUsername, passwordHash, authorities);\n+\n+        System.out.println(\"User authorities: \" + authorities); // Log authorities\n     }\n }\n"
+                },
+                {
+                    "date": 1766487239040,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -50,9 +50,9 @@\n \n         List<GrantedAuthority> authorities = Collections.singletonList(\n                 new SimpleGrantedAuthority(role));\n \n+        System.out.println(\"User authorities: \" + authorities); // Log authorities\n+\n         return new User(storedUsername, passwordHash, authorities);\n-\n-        System.out.println(\"User authorities: \" + authorities); // Log authorities\n     }\n }\n"
+                }
+            ],
+            "date": 1766479628525,
+            "name": "Commit-0",
+            "content": "package com.techpc.security;\n\nimport com.techpc.model.ApiResponse;\nimport com.techpc.users.service.UsersService;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.security.core.GrantedAuthority;\nimport org.springframework.security.core.authority.SimpleGrantedAuthority;\nimport org.springframework.security.core.userdetails.User;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.security.core.userdetails.UserDetailsService;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\nimport org.springframework.stereotype.Service;\n\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.Map;\n\n@Service\npublic class UserDetailsServiceImpl implements UserDetailsService {\n\n    @Autowired\n    private UsersService usersService;\n\n    @Override\n    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {\n        ApiResponse<?> response = usersService.getByUsername(username);\n\n        if (response.getData() == null) {\n            throw new UsernameNotFoundException(\"Không tìm thấy người dùng với username: \" + username);\n        }\n\n        @SuppressWarnings(\"unchecked\")\n        Map<String, Object> userData = (Map<String, Object>) response.getData();\n\n        String storedUsername = (String) userData.get(\"username\");\n        String passwordHash = (String) userData.get(\"passwordHash\");\n\n        // Giả định rằng Stored Procedure trả về một trường tên là 'roleName'\n        // Nếu tên trường khác hoặc là một danh sách, logic này cần được điều chỉnh\n        String role = (String) userData.get(\"roleName\");\n        if (role == null) {\n            role = \"USER\"; // Gán quyền mặc định nếu không có\n        }\n        List<GrantedAuthority> authorities = Collections.singletonList(new SimpleGrantedAuthority(role));\n\n        return new User(storedUsername, passwordHash, authorities);\n    }\n}\n\n"
+        }
+    ]
+}

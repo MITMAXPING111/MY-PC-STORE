@@ -1,0 +1,26 @@
+{
+    "sourceFile": "fe_pc_user/src/services/category.service.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1764844250264,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764844548612,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,29 +1,32 @@\n import api from './api';\n-import { Category } from '@/types/category';\n+import { Category, CategoriesResponse } from '@/types/category';\n \n export const categoryService = {\n-  getAll: async () => {\n-    const response = await api.get<Category[]>('/categories');\n-    return response.data;\n+  getAll: async (): Promise<Category[]> => {\n+    const response = await api.get<CategoriesResponse>('/categories');\n+    if (response.data && response.data.success) {\n+      return response.data.data;\n+    }\n+    throw new Error(response.data?.message || 'Failed to fetch categories');\n   },\n \n-  getById: async (id: string) => {\n-    const response = await api.get<Category>(`/categories/${id}`);\n-    return response.data;\n+  getById: async (id: number) => {\n+    const response = await api.get<{ data: Category }>(`/categories/${id}`);\n+    return response.data.data;\n   },\n \n   create: async (category: Omit<Category, 'id'>) => {\n     const response = await api.post<Category>('/categories', category);\n     return response.data;\n   },\n \n-  update: async (id: string, category: Partial<Category>) => {\n+  update: async (id: number, category: Partial<Category>) => {\n     const response = await api.put<Category>(`/categories/${id}`, category);\n     return response.data;\n   },\n \n-  delete: async (id: string) => {\n+  delete: async (id: number) => {\n     await api.delete(`/categories/${id}`);\n   },\n };\n \n"
+                },
+                {
+                    "date": 1765527211892,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,18 +2,39 @@\n import { Category, CategoriesResponse } from '@/types/category';\n \n export const categoryService = {\n   getAll: async (): Promise<Category[]> => {\n-    const response = await api.get<CategoriesResponse>('/categories');\n+    const response = await api.get<any>('/categories');\n     if (response.data && response.data.success) {\n-      return response.data.data;\n+      const rawList: any[] = response.data.data || [];\n+      // Chuẩn hóa key để FE luôn có { id, name, slug }\n+      return rawList.map((c: any) => ({\n+        id: c.id ?? c.categoryId ?? c.CategoryID ?? c.category_id,\n+        name: c.name ?? c.categoryName ?? c.CategoryName ?? '',\n+        slug: (c.slug ?? c.Slug ?? '').toString(),\n+        icon: c.icon ?? c.Icon,\n+        color: c.color ?? c.Color,\n+        description: c.description ?? c.Description,\n+        productCount: c.productCount ?? c.ProductCount,\n+        image: c.image ?? c.Image,\n+      }));\n     }\n     throw new Error(response.data?.message || 'Failed to fetch categories');\n   },\n \n   getById: async (id: number) => {\n-    const response = await api.get<{ data: Category }>(`/categories/${id}`);\n-    return response.data.data;\n+    const response = await api.get<{ data: any }>(`/categories/${id}`);\n+    const c: any = response.data.data;\n+    return {\n+      id: c.id ?? c.categoryId ?? c.CategoryID ?? c.category_id,\n+      name: c.name ?? c.categoryName ?? c.CategoryName ?? '',\n+      slug: (c.slug ?? c.Slug ?? '').toString(),\n+      icon: c.icon ?? c.Icon,\n+      color: c.color ?? c.Color,\n+      description: c.description ?? c.Description,\n+      productCount: c.productCount ?? c.ProductCount,\n+      image: c.image ?? c.Image,\n+    } as Category;\n   },\n \n   create: async (category: Omit<Category, 'id'>) => {\n     const response = await api.post<Category>('/categories', category);\n"
+                }
+            ],
+            "date": 1764844250264,
+            "name": "Commit-0",
+            "content": "import api from './api';\nimport { Category } from '@/types/category';\n\nexport const categoryService = {\n  getAll: async () => {\n    const response = await api.get<Category[]>('/categories');\n    return response.data;\n  },\n\n  getById: async (id: string) => {\n    const response = await api.get<Category>(`/categories/${id}`);\n    return response.data;\n  },\n\n  create: async (category: Omit<Category, 'id'>) => {\n    const response = await api.post<Category>('/categories', category);\n    return response.data;\n  },\n\n  update: async (id: string, category: Partial<Category>) => {\n    const response = await api.put<Category>(`/categories/${id}`, category);\n    return response.data;\n  },\n\n  delete: async (id: string) => {\n    await api.delete(`/categories/${id}`);\n  },\n};\n\n"
+        }
+    ]
+}

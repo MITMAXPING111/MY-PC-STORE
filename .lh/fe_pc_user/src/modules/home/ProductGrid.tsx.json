@@ -1,0 +1,30 @@
+{
+    "sourceFile": "fe_pc_user/src/modules/home/ProductGrid.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1765541843894,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1765542104562,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -41,10 +41,14 @@\n \n     fetchProducts();\n   }, [limit, useTopSelling]);\n \n-  if (loading) return <div>Loading...</div>;\n+  if (loading) return <div className=\"py-6\"><div className=\"text-center text-gray-500\">Loading...</div></div>;\n \n+  if (products.length === 0) {\n+    return <div className=\"py-6\"><div className=\"text-center text-gray-500\">No products found</div></div>;\n+  }\n+\n   return (\n     <section className=\"py-6\">\n       <Container>\n         <SectionTitle title={title} viewAllLink={viewAllLink} />\n"
+                },
+                {
+                    "date": 1765542566223,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,15 +9,17 @@\n   title: string;\n   viewAllLink?: string;\n   limit?: number;\n   useTopSelling?: boolean;\n+  categoryId?: number;\n }\n \n export const ProductGrid: React.FC<ProductGridProps> = ({\n   title,\n   viewAllLink,\n   limit = 5,\n   useTopSelling = false,\n+  categoryId,\n }) => {\n   const [products, setProducts] = useState<Product[]>([]);\n   const [loading, setLoading] = useState(true);\n \n"
+                },
+                {
+                    "date": 1765542582671,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -27,9 +27,9 @@\n     const fetchProducts = async () => {\n       try {\n         let data: Product[];\n         if (useTopSelling) {\n-          data = await productService.getTopSelling(limit);\n+          data = await productService.getTopSelling(limit, categoryId);\n         } else {\n           data = await productService.getFeatured();\n         }\n         setProducts(data.slice(0, limit));\n"
+                }
+            ],
+            "date": 1765541843894,
+            "name": "Commit-0",
+            "content": "import React, { useEffect, useState } from 'react';\nimport { Container } from '@/components/layout/Container';\nimport { SectionTitle } from '@/components/common/SectionTitle';\nimport { ProductCard } from '@/components/product/ProductCard';\nimport { Product } from '@/types/product';\nimport { productService } from '@/services/product.service';\n\ninterface ProductGridProps {\n  title: string;\n  viewAllLink?: string;\n  limit?: number;\n  useTopSelling?: boolean;\n}\n\nexport const ProductGrid: React.FC<ProductGridProps> = ({\n  title,\n  viewAllLink,\n  limit = 5,\n  useTopSelling = false,\n}) => {\n  const [products, setProducts] = useState<Product[]>([]);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    const fetchProducts = async () => {\n      try {\n        let data: Product[];\n        if (useTopSelling) {\n          data = await productService.getTopSelling(limit);\n        } else {\n          data = await productService.getFeatured();\n        }\n        setProducts(data.slice(0, limit));\n      } catch (error) {\n        console.error('Failed to fetch products:', error);\n        setProducts([]);\n      } finally {\n        setLoading(false);\n      }\n    };\n\n    fetchProducts();\n  }, [limit, useTopSelling]);\n\n  if (loading) return <div>Loading...</div>;\n\n  return (\n    <section className=\"py-6\">\n      <Container>\n        <SectionTitle title={title} viewAllLink={viewAllLink} />\n        <div className=\"grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4\">\n          {products.map((product) => (\n            <ProductCard key={product.id} product={product} />\n          ))}\n        </div>\n      </Container>\n    </section>\n  );\n};\n\n"
+        }
+    ]
+}

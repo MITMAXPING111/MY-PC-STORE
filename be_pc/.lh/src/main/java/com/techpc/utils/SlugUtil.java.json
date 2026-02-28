@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/main/java/com/techpc/utils/SlugUtil.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764742642614,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764742642614,
+            "name": "Commit-0",
+            "content": "package com.techpc.utils;\n\nimport java.text.Normalizer;\nimport java.util.Locale;\nimport java.util.regex.Pattern;\n\n/**\n * Utility class for generating URL-friendly slugs from text.\n * Supports Vietnamese characters and converts them to ASCII equivalents.\n */\npublic class SlugUtil {\n\n    private static final Pattern NONLATIN = Pattern.compile(\"[^\\\\w-]\");\n    private static final Pattern WHITESPACE = Pattern.compile(\"[\\\\s_-]+\");\n    private static final Pattern DASHES = Pattern.compile(\"-{2,}\");\n\n    /**\n     * Generate a slug from the given text.\n     * \n     * @param input The input text to convert to slug\n     * @return A URL-friendly slug\n     */\n    public static String generateSlug(String input) {\n        if (input == null || input.trim().isEmpty()) {\n            return \"\";\n        }\n\n        // Convert to lowercase\n        String slug = input.toLowerCase(Locale.ENGLISH);\n\n        // Normalize Vietnamese characters to ASCII\n        slug = removeAccents(slug);\n\n        // Replace whitespace and underscores with dashes\n        slug = WHITESPACE.matcher(slug).replaceAll(\"-\");\n\n        // Remove non-latin characters\n        slug = NONLATIN.matcher(slug).replaceAll(\"\");\n\n        // Replace multiple dashes with single dash\n        slug = DASHES.matcher(slug).replaceAll(\"-\");\n\n        // Remove leading and trailing dashes\n        slug = slug.replaceAll(\"^-+|-+$\", \"\");\n\n        return slug;\n    }\n\n    /**\n     * Remove accents from Vietnamese and other accented characters.\n     * \n     * @param input The input text with accents\n     * @return Text without accents\n     */\n    private static String removeAccents(String input) {\n        if (input == null) {\n            return \"\";\n        }\n\n        // Normalize to NFD (decomposed form)\n        String normalized = Normalizer.normalize(input, Normalizer.Form.NFD);\n\n        // Remove diacritical marks\n        Pattern pattern = Pattern.compile(\"\\\\p{InCombiningDiacriticalMarks}+\");\n        return pattern.matcher(normalized).replaceAll(\"\");\n    }\n\n    /**\n     * Check if a slug is valid (not empty and contains only allowed characters).\n     * \n     * @param slug The slug to validate\n     * @return true if valid, false otherwise\n     */\n    public static boolean isValidSlug(String slug) {\n        if (slug == null || slug.trim().isEmpty()) {\n            return false;\n        }\n        return slug.matches(\"^[a-z0-9]+(?:-[a-z0-9]+)*$\");\n    }\n}\n\n"
+        }
+    ]
+}

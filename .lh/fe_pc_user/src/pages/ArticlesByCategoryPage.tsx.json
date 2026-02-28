@@ -1,0 +1,18 @@
+{
+    "sourceFile": "fe_pc_user/src/pages/ArticlesByCategoryPage.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764854338920,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764854338920,
+            "name": "Commit-0",
+            "content": "import React, { useEffect, useState } from 'react';\nimport { useParams, Link } from 'react-router-dom';\nimport { articleService } from '@/services/article.service';\nimport { Article } from '@/types/article';\nimport { Container } from '@/components/layout/Container';\nimport { ArticleCategoryNav } from '@/components/article/ArticleCategoryNav';\nimport { ArticleCard } from '@/components/article/ArticleCard';\n\nexport const ArticlesByCategoryPage: React.FC = () => {\n  const { categoryName } = useParams<{ categoryName: string }>();\n  const [articles, setArticles] = useState<Article[]>([]);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n\n  const decodedCategoryName = categoryName ? decodeURIComponent(categoryName) : '';\n\n  useEffect(() => {\n    const fetchArticles = async () => {\n      try {\n        setLoading(true);\n        setError(null);\n        const allArticles = await articleService.getAll();\n        const filteredArticles = allArticles.filter(article => article.category === decodedCategoryName);\n        setArticles(filteredArticles);\n      } catch (err) {\n        const errorMessage = err instanceof Error ? err.message : 'Lỗi không xác định';\n        setError(`Không thể tải danh sách bài viết: ${errorMessage}`);\n        console.error(err);\n      } finally {\n        setLoading(false);\n      }\n    };\n\n    if (decodedCategoryName) {\n      fetchArticles();\n    }\n  }, [decodedCategoryName]);\n\n  if (loading) {\n    return (\n      <Container className=\"py-8\">\n        <div className=\"text-center\">Đang tải bài viết...</div>\n      </Container>\n    );\n  }\n\n  if (error) {\n    return (\n      <Container className=\"py-8\">\n        <div className=\"text-center text-red-500\">{error}</div>\n      </Container>\n    );\n  }\n\n  return (\n    <div>\n      <ArticleCategoryNav currentCategory={decodedCategoryName} />\n      <Container className=\"py-8\">\n\n        {articles.length > 0 ? (\n          <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8\">\n            {articles.map(article => (\n              <ArticleCard key={article.id} article={article} />\n            ))}\n          </div>\n        ) : (\n          <div className=\"text-center text-gray-500\">\n            <p>Không có bài viết nào trong chuyên mục này.</p>\n            <Link to=\"/\" className=\"text-blue-500 hover:underline mt-4 inline-block\">Quay về trang chủ</Link>\n          </div>\n        )}\n      </Container>\n    </div>\n  );\n};\n\n"
+        }
+    ]
+}

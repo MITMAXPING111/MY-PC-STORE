@@ -1,0 +1,22 @@
+{
+    "sourceFile": "fe_pc_user/src/types/category.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1764844494483,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1765526965563,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,9 @@\n export interface Category {\n   id: number;\n   name: string;\n-  icon: string;\n+  slug?: string;\n+  icon?: string;\n   color?: string;\n   description?: string;\n   productCount?: number;\n   image?: string;\n"
+                }
+            ],
+            "date": 1764844494483,
+            "name": "Commit-0",
+            "content": "export interface Category {\n  id: number;\n  name: string;\n  icon: string;\n  color?: string;\n  description?: string;\n  productCount?: number;\n  image?: string;\n}\n\nexport interface CategoriesResponse {\n  success: boolean;\n  message: string;\n  statusCode: number;\n  data: Category[];\n}\n\n"
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+{
+    "sourceFile": "fe_pc_admin/src/services/orderItemsService.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1765952702920,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1765955845591,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,26 +13,12 @@\n     const response = await fetch(`${API_BASE_URL}/order/${orderId}`);\n     if (!response.ok) {\n       throw new Error(`HTTP error! status: ${response.status}`);\n     }\n-    const result: ApiResponse<any> = await response.json();\n+    const result: ApiResponse<{ data: OrderItem[] }> = await response.json();\n+    // Dữ liệu các mục đơn hàng nằm trong result.data.data\n+    return result.data?.data || [];\n \n-    // BE có thể trả về mảng, một đối tượng, hoặc object lồng trong data.data\n-    const data = result.data;\n-    let items: any[] = [];\n-\n-    if (data) {\n-      if (Array.isArray(data.data)) {\n-        items = data.data; // { data: [...] }\n-      } else if (Array.isArray(data)) {\n-        items = data; // [...]\n-      } else if (typeof data === 'object' && data !== null) {\n-        items = [data]; // {...} - trường hợp chỉ có 1 item\n-      }\n-    }\n-\n-    return items as OrderItem[];\n-\n   } catch (error) {\n     console.error(`Error fetching items for order ${orderId}:`, error);\n     throw error;\n   }\n"
+                },
+                {
+                    "date": 1765956585478,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,11 +13,11 @@\n     const response = await fetch(`${API_BASE_URL}/order/${orderId}`);\n     if (!response.ok) {\n       throw new Error(`HTTP error! status: ${response.status}`);\n     }\n-    const result: ApiResponse<{ data: OrderItem[] }> = await response.json();\n-    // Dữ liệu các mục đơn hàng nằm trong result.data.data\n-    return result.data?.data || [];\n+    const result: ApiResponse<OrderItem[]> = await response.json();\n+    // Dữ liệu các mục đơn hàng nằm trong result.data\n+    return result.data || [];\n \n   } catch (error) {\n     console.error(`Error fetching items for order ${orderId}:`, error);\n     throw error;\n"
+                }
+            ],
+            "date": 1765952702920,
+            "name": "Commit-0",
+            "content": "import { ApiResponse } from './ordersService';\nimport { OrderItem } from '../types';\n\nconst API_BASE_URL = 'http://localhost:8080/api/v1/order-items';\n\n/**\n * Lấy danh sách sản phẩm theo ID đơn hàng.\n * @param orderId ID của đơn hàng.\n * @returns Mảng các sản phẩm trong đơn hàng.\n */\nexport const getOrderItemsByOrderId = async (orderId: number): Promise<OrderItem[]> => {\n  try {\n    const response = await fetch(`${API_BASE_URL}/order/${orderId}`);\n    if (!response.ok) {\n      throw new Error(`HTTP error! status: ${response.status}`);\n    }\n    const result: ApiResponse<any> = await response.json();\n    \n    // BE có thể trả về mảng, một đối tượng, hoặc object lồng trong data.data\n    const data = result.data;\n    let items: any[] = [];\n\n    if (data) {\n      if (Array.isArray(data.data)) {\n        items = data.data; // { data: [...] }\n      } else if (Array.isArray(data)) {\n        items = data; // [...]\n      } else if (typeof data === 'object' && data !== null) {\n        items = [data]; // {...} - trường hợp chỉ có 1 item\n      }\n    }\n\n    return items as OrderItem[];\n\n  } catch (error) {\n    console.error(`Error fetching items for order ${orderId}:`, error);\n    throw error;\n  }\n};\n\n"
+        }
+    ]
+}

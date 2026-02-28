@@ -1,0 +1,26 @@
+{
+    "sourceFile": "fe_pc_user/src/modules/home/NewsSection.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1764842725652,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764853264266,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -73,9 +73,9 @@\n       <Container>\n         <SectionTitle title=\"Tin tức &amp; Đánh giá\" viewAllLink=\"/articles\" />\n         <div className=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4\">\n           {articles.map((article) => (\n-            <ArticleCard key={article.id} article={article} />\n+            <ArticleCard key={article.articleId} article={article} />\n           ))}\n         </div>\n       </Container>\n     </section>\n"
+                },
+                {
+                    "date": 1764853417913,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -73,9 +73,9 @@\n       <Container>\n         <SectionTitle title=\"Tin tức &amp; Đánh giá\" viewAllLink=\"/articles\" />\n         <div className=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4\">\n           {articles.map((article) => (\n-            <ArticleCard key={article.articleId} article={article} />\n+            <ArticleCard key={article.id} article={article} />\n           ))}\n         </div>\n       </Container>\n     </section>\n"
+                }
+            ],
+            "date": 1764842725652,
+            "name": "Commit-0",
+            "content": "import React, { useEffect, useState } from 'react';\nimport { Container } from '@/components/layout/Container';\nimport { SectionTitle } from '@/components/common/SectionTitle';\nimport { ArticleCard } from '@/components/article/ArticleCard';\nimport { Article } from '@/types/article';\nimport { articleService } from '@/services/article.service';\n\nexport const NewsSection: React.FC = () => {\n  const [articles, setArticles] = useState<Article[]>([]);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n\n  useEffect(() => {\n    const fetchArticles = async () => {\n      try {\n        setLoading(true);\n        setError(null);\n        const data = await articleService.getAll();\n        setArticles(data.slice(0, 4));\n      } catch (error) {\n        console.error('Failed to fetch articles:', error);\n        setError('Không thể tải tin tức. Vui lòng thử lại sau.');\n        setArticles([]);\n      } finally {\n        setLoading(false);\n      }\n    };\n\n    fetchArticles();\n  }, []);\n\n  if (loading) {\n    return (\n      <section className=\"py-6\">\n        <Container>\n          <div className=\"flex justify-center items-center h-64\">\n            <div className=\"text-center\">\n              <div className=\"inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500\"></div>\n              <p className=\"mt-2 text-gray-600\">Đang tải tin tức...</p>\n            </div>\n          </div>\n        </Container>\n      </section>\n    );\n  }\n\n  if (error) {\n    return (\n      <section className=\"py-6\">\n        <Container>\n          <div className=\"text-center text-red-500\">\n            <p>{error}</p>\n          </div>\n        </Container>\n      </section>\n    );\n  }\n\n  if (articles.length === 0) {\n    return (\n      <section className=\"py-6\">\n        <Container>\n          <div className=\"text-center text-gray-500\">\n            <p>Chưa có tin tức nào</p>\n          </div>\n        </Container>\n      </section>\n    );\n  }\n\n  return (\n    <section className=\"py-6\">\n      <Container>\n        <SectionTitle title=\"Tin tức &amp; Đánh giá\" viewAllLink=\"/articles\" />\n        <div className=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4\">\n          {articles.map((article) => (\n            <ArticleCard key={article.id} article={article} />\n          ))}\n        </div>\n      </Container>\n    </section>\n  );\n};\n\n"
+        }
+    ]
+}

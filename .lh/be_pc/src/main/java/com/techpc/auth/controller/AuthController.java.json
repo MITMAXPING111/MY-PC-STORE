@@ -1,0 +1,34 @@
+{
+    "sourceFile": "be_pc/src/main/java/com/techpc/auth/controller/AuthController.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 4,
+            "patches": [
+                {
+                    "date": 1766476633423,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766476646210,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -32,8 +32,9 @@\n      * Logout endpoint\n      * POST /api/v1/auth/logout\n      */\n     @PostMapping(\"/logout\")\n+    @PreAuthorize(\"isAuthenticated()\")\n     public ResponseEntity<?> logout() {\n         ApiResponse<?> result = authService.logout();\n         return ResponseEntity.status(result.getStatusCode()).body(result);\n     }\n"
+                },
+                {
+                    "date": 1766481795291,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -32,9 +32,8 @@\n      * Logout endpoint\n      * POST /api/v1/auth/logout\n      */\n     @PostMapping(\"/logout\")\n-    @PreAuthorize(\"isAuthenticated()\")\n     public ResponseEntity<?> logout() {\n         ApiResponse<?> result = authService.logout();\n         return ResponseEntity.status(result.getStatusCode()).body(result);\n     }\n"
+                },
+                {
+                    "date": 1766482348908,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,8 +4,9 @@\n import com.techpc.auth.service.AuthService;\n import com.techpc.model.ApiResponse;\n import org.springframework.http.ResponseEntity;\n import org.springframework.security.access.prepost.PreAuthorize;\n+\n import org.springframework.web.bind.annotation.*;\n \n @RestController\n @RequestMapping(\"/api/v1/auth\")\n@@ -49,16 +50,15 @@\n         if (userId == null) {\n             // In production, extract from JWT token\n             // For now, return error\n             ApiResponse<?> result = ApiResponse.builder()\n-                .success(false)\n-                .message(\"User ID is required\")\n-                .statusCode(400)\n-                .build();\n+                    .success(false)\n+                    .message(\"User ID is required\")\n+                    .statusCode(400)\n+                    .build();\n             return ResponseEntity.status(result.getStatusCode()).body(result);\n         }\n-        \n+\n         ApiResponse<?> result = authService.getCurrentUser(userId);\n         return ResponseEntity.status(result.getStatusCode()).body(result);\n     }\n }\n-\n"
+                },
+                {
+                    "date": 1766482356635,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -33,8 +33,9 @@\n      * Logout endpoint\n      * POST /api/v1/auth/logout\n      */\n     @PostMapping(\"/logout\")\n+    @PreAuthorize(\"isAuthenticated()\")\n     public ResponseEntity<?> logout() {\n         ApiResponse<?> result = authService.logout();\n         return ResponseEntity.status(result.getStatusCode()).body(result);\n     }\n"
+                }
+            ],
+            "date": 1766476633423,
+            "name": "Commit-0",
+            "content": "package com.techpc.auth.controller;\n\nimport com.techpc.auth.dto.LoginRequest;\nimport com.techpc.auth.service.AuthService;\nimport com.techpc.model.ApiResponse;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.security.access.prepost.PreAuthorize;\nimport org.springframework.web.bind.annotation.*;\n\n@RestController\n@RequestMapping(\"/api/v1/auth\")\n@CrossOrigin(origins = \"*\")\npublic class AuthController {\n\n    private final AuthService authService;\n\n    public AuthController(AuthService authService) {\n        this.authService = authService;\n    }\n\n    /**\n     * Login endpoint\n     * POST /api/v1/auth/login\n     */\n    @PostMapping(\"/login\")\n    public ResponseEntity<?> login(@RequestBody LoginRequest request) {\n        ApiResponse<?> result = authService.login(request);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    /**\n     * Logout endpoint\n     * POST /api/v1/auth/logout\n     */\n    @PostMapping(\"/logout\")\n    public ResponseEntity<?> logout() {\n        ApiResponse<?> result = authService.logout();\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    /**\n     * Get current user info\n     * GET /api/v1/auth/me\n     * In production, you would extract userId from JWT token\n     * For now, we'll accept it as a query parameter\n     */\n    @GetMapping(\"/me\")\n    public ResponseEntity<?> getCurrentUser(@RequestParam(required = false) Long userId) {\n        if (userId == null) {\n            // In production, extract from JWT token\n            // For now, return error\n            ApiResponse<?> result = ApiResponse.builder()\n                .success(false)\n                .message(\"User ID is required\")\n                .statusCode(400)\n                .build();\n            return ResponseEntity.status(result.getStatusCode()).body(result);\n        }\n        \n        ApiResponse<?> result = authService.getCurrentUser(userId);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n}\n\n"
+        }
+    ]
+}

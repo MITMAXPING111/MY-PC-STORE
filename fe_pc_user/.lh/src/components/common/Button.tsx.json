@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/components/common/Button.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764681991735,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764681991735,
+            "name": "Commit-0",
+            "content": "import React from 'react';\nimport clsx from 'clsx';\n\ntype ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';\ntype ButtonSize = 'sm' | 'md' | 'lg';\n\ninterface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  children: React.ReactNode;\n  variant?: ButtonVariant;\n  size?: ButtonSize;\n  isLoading?: boolean;\n}\n\nconst variantClasses: Record<ButtonVariant, string> = {\n  primary: 'bg-red-600 text-white hover:bg-red-700',\n  secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300',\n  outline: 'border border-gray-300 text-gray-900 hover:bg-gray-50',\n  ghost: 'text-gray-900 hover:bg-gray-100',\n};\n\nconst sizeClasses: Record<ButtonSize, string> = {\n  sm: 'px-3 py-1.5 text-sm',\n  md: 'px-4 py-2 text-base',\n  lg: 'px-6 py-3 text-lg',\n};\n\nexport const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(\n  (\n    { className, variant = 'primary', size = 'md', isLoading, children, disabled, ...props },\n    ref\n  ) => (\n    <button\n      ref={ref}\n      className={clsx(\n        'inline-flex items-center justify-center rounded-lg font-medium transition-colors focus-visible:outline-none disabled:opacity-50 disabled:cursor-not-allowed',\n        variantClasses[variant],\n        sizeClasses[size],\n        className\n      )}\n      disabled={disabled || isLoading}\n      {...props}\n    >\n      {isLoading ? 'Loading...' : children}\n    </button>\n  )\n);\n\nButton.displayName = 'Button';\n\n"
+        }
+    ]
+}

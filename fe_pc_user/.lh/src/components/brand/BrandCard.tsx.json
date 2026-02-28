@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/components/brand/BrandCard.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764687495788,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764687495788,
+            "name": "Commit-0",
+            "content": "import React from 'react';\nimport { Brand } from '@/types/brand';\n\ninterface BrandCardProps {\n  brand: Brand;\n}\n\nexport const BrandCard: React.FC<BrandCardProps> = ({ brand }) => {\n  const [imgError, setImgError] = React.useState(false);\n\n  return (\n    <a\n      href={`/brands/${brand.id}`}\n      className=\"bg-white border border-gray-100 rounded-xl p-4 flex items-center justify-center hover:shadow-md transition\"\n    >\n      {brand.logo && !imgError ? (\n        <img\n          src={brand.logo}\n          alt={brand.name}\n          className=\"max-w-full max-h-12\"\n          onError={() => setImgError(true)}\n        />\n      ) : (\n        <span className=\"font-bold text-lg tracking-tighter text-gray-700\">{brand.name}</span>\n      )}\n    </a>\n  );\n};\n\n"
+        }
+    ]
+}

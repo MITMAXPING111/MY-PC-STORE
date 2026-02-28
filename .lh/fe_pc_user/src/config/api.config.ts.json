@@ -1,0 +1,22 @@
+{
+    "sourceFile": "fe_pc_user/src/config/api.config.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1764843686809,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764843944069,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,9 +4,9 @@\n  */\n \n export const API_CONFIG = {\n   // Base URL for API - defaults to localhost:8080 for development\n-  BASE_URL: 'http://localhost:8080/api/v1', // Using hardcoded value for debugging\n+  BASE_URL: import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1',\n \n   // API Endpoints\n   ENDPOINTS: {\n     ARTICLES: '/articles',\n"
+                }
+            ],
+            "date": 1764843686809,
+            "name": "Commit-0",
+            "content": "/**\n * API Configuration\n * Centralized configuration for API endpoints\n */\n\nexport const API_CONFIG = {\n  // Base URL for API - defaults to localhost:8080 for development\n  BASE_URL: 'http://localhost:8080/api/v1', // Using hardcoded value for debugging\n  \n  // API Endpoints\n  ENDPOINTS: {\n    ARTICLES: '/articles',\n    ARTICLES_PAGING: '/articles/paging',\n    ARTICLES_BY_STORE: '/articles/store',\n    ARTICLES_SEARCH: '/articles/search',\n    ARTICLES_TOTAL: '/articles/total',\n  },\n  \n  // Default pagination\n  DEFAULT_PAGE_NUMBER: 1,\n  DEFAULT_PAGE_SIZE: 10,\n  \n  // Timeout settings (in milliseconds)\n  TIMEOUT: 30000,\n};\n\nexport default API_CONFIG;\n\n"
+        }
+    ]
+}

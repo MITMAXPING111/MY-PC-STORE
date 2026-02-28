@@ -1,0 +1,22 @@
+{
+    "sourceFile": "be_pc/src/main/java/com/techpc/security/JwtAuthenticationFilter.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1766481284616,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766481293549,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -32,9 +32,9 @@\n             HttpServletResponse response,\n             FilterChain filterChain) throws ServletException, IOException {\n \n         final String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);\n-        final String jwt;\n+        String jwt;\n         final String username;\n \n         if (authHeader == null || !authHeader.startsWith(\"Bearer \")) {\n             filterChain.doFilter(request, response);\n"
+                }
+            ],
+            "date": 1766481284616,
+            "name": "Commit-0",
+            "content": "package com.techpc.security;\n\nimport java.io.IOException;\n\nimport org.springframework.http.HttpHeaders;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.context.SecurityContextHolder;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.security.core.userdetails.UserDetailsService;\nimport org.springframework.security.web.authentication.WebAuthenticationDetailsSource;\nimport org.springframework.stereotype.Component;\nimport org.springframework.web.filter.OncePerRequestFilter;\n\nimport jakarta.servlet.FilterChain;\nimport jakarta.servlet.ServletException;\nimport jakarta.servlet.http.HttpServletRequest;\nimport jakarta.servlet.http.HttpServletResponse;\n\n@Component\npublic class JwtAuthenticationFilter extends OncePerRequestFilter {\n\n    private final JwtService jwtService;\n    private final UserDetailsService userDetailsService;\n\n    public JwtAuthenticationFilter(JwtService jwtService, UserDetailsService userDetailsService) {\n        this.jwtService = jwtService;\n        this.userDetailsService = userDetailsService;\n    }\n\n    @Override\n    protected void doFilterInternal(HttpServletRequest request,\n                                    HttpServletResponse response,\n                                    FilterChain filterChain) throws ServletException, IOException {\n\n        final String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);\n        final String jwt;\n        final String username;\n\n        if (authHeader == null || !authHeader.startsWith(\"Bearer \")) {\n            filterChain.doFilter(request, response);\n            return;\n        }\n\n        jwt = authHeader.substring(7);\n        // Nếu header bị ghi \"Bearer Bearer-...\" hoặc \"Bearer Bearer ...\" -> loại bỏ tiền tố dư thừa\n        if (jwt.startsWith(\"Bearer-\")) {\n            jwt = jwt.substring(7);\n        } else if (jwt.startsWith(\"Bearer \")) {\n            jwt = jwt.substring(7);\n        }\n        try {\n            username = jwtService.extractUsername(jwt);\n        } catch (Exception ex) {\n            filterChain.doFilter(request, response);\n            return;\n        }\n\n        if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {\n            UserDetails userDetails = this.userDetailsService.loadUserByUsername(username);\n            if (jwtService.isTokenValid(jwt, userDetails)) {\n                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(\n                        userDetails, null, userDetails.getAuthorities());\n                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));\n                SecurityContextHolder.getContext().setAuthentication(authToken);\n            }\n        }\n        filterChain.doFilter(request, response);\n    }\n}\n\n"
+        }
+    ]
+}

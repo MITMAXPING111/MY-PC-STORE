@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/components/common/SectionTitle.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764682035905,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764682035905,
+            "name": "Commit-0",
+            "content": "import React from 'react';\nimport { ChevronRight } from 'lucide-react';\nimport clsx from 'clsx';\n\ninterface SectionTitleProps {\n    title: string;\n    viewAllLink?: string;\n    className?: string;\n}\n\nexport const SectionTitle: React.FC<SectionTitleProps> = ({\n    title,\n    viewAllLink,\n    className,\n}) => {\n    return (\n        <div className={clsx('flex items-center justify-between mb-4', className)}>\n            <h2 className=\"text-xl font-semibold tracking-tight\">{title}</h2>\n            {viewAllLink && (\n                <a href={viewAllLink} className=\"text-red-500 text-sm font-medium hover:text-red-600 flex items-center gap-1\">\n                    Xem tất cả <ChevronRight className=\"w-4 h-4\" />\n                </a>\n            )}\n        </div>\n    );\n};\n"
+        }
+    ]
+}

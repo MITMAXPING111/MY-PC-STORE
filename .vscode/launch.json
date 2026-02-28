@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-TechpcApplication<techpc>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.techpc.TechpcApplication",
+            "projectName": "techpc",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

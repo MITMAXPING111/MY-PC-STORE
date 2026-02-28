@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/main/java/com/techpc/utils/IpAddressUtil.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764838775327,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764838775327,
+            "name": "Commit-0",
+            "content": "package com.techpc.utils;\n\nimport jakarta.servlet.http.HttpServletRequest;\n\n/**\n * Utility class để lấy IP address của client\n */\npublic class IpAddressUtil {\n\n    /**\n     * Lấy IP address của client từ HttpServletRequest\n     *\n     * Thứ tự ưu tiên:\n     * 1. X-Forwarded-For header (cho proxy/load balancer)\n     * 2. X-Real-IP header (cho proxy)\n     * 3. RemoteAddr (IP trực tiếp)\n     *\n     * @param request HttpServletRequest\n     * @return IP address của client\n     */\n    public static String getClientIpAddress(HttpServletRequest request) {\n        // Kiểm tra X-Forwarded-For header (được set bởi proxy/load balancer)\n        String xForwardedFor = request.getHeader(\"X-Forwarded-For\");\n        if (xForwardedFor != null && !xForwardedFor.isEmpty()) {\n            // X-Forwarded-For có thể chứa nhiều IP, lấy IP đầu tiên\n            return xForwardedFor.split(\",\")[0].trim();\n        }\n\n        // Kiểm tra X-Real-IP header (được set bởi nginx/proxy)\n        String xRealIp = request.getHeader(\"X-Real-IP\");\n        if (xRealIp != null && !xRealIp.isEmpty()) {\n            return xRealIp;\n        }\n\n        // Kiểm tra CF-Connecting-IP header (được set bởi Cloudflare)\n        String cfConnectingIp = request.getHeader(\"CF-Connecting-IP\");\n        if (cfConnectingIp != null && !cfConnectingIp.isEmpty()) {\n            return cfConnectingIp;\n        }\n\n        // Lấy IP trực tiếp từ remote address\n        return request.getRemoteAddr();\n    }\n\n    /**\n     * Kiểm tra xem IP address có hợp lệ không\n     * \n     * @param ipAddress IP address cần kiểm tra\n     * @return true nếu hợp lệ, false nếu không\n     */\n    public static boolean isValidIpAddress(String ipAddress) {\n        if (ipAddress == null || ipAddress.isEmpty()) {\n            return false;\n        }\n\n        // IPv4 pattern\n        String ipv4Pattern = \"^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\\\.){3}\"\n                + \"([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$\";\n\n        // IPv6 pattern (đơn giản)\n        String ipv6Pattern = \"^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|\"\n                + \"([0-9a-fA-F]{1,4}:){1,7}:|\"\n                + \"([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4})$\";\n\n        return ipAddress.matches(ipv4Pattern) || ipAddress.matches(ipv6Pattern);\n    }\n\n    /**\n     * Lấy IP address và đảm bảo nó hợp lệ\n     * Nếu không hợp lệ, trả về \"UNKNOWN\"\n     * \n     * @param request HttpServletRequest\n     * @return IP address hợp lệ hoặc \"UNKNOWN\"\n     */\n    public static String getValidClientIpAddress(HttpServletRequest request) {\n        String ipAddress = getClientIpAddress(request);\n        return isValidIpAddress(ipAddress) ? ipAddress : \"UNKNOWN\";\n    }\n}\n\n"
+        }
+    ]
+}

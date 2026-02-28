@@ -1,0 +1,18 @@
+{
+    "sourceFile": "fe_pc_user/src/types/product.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764858751327,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764858751327,
+            "name": "Commit-0",
+            "content": "// Represents the structure of a paginated API response\nexport interface PaginatedResponse<T> {\n  data: T[];\n  current: number;\n  pageSize: number;\n  total: number;\n}\n\n// Enum for sorting options, matching the backend's integer codes\nexport enum ProductSortEnum {\n  Newest = 0,\n  PriceAsc = 1,\n  PriceDesc = 2,\n  BestSeller = 3,\n  MostViewed = 4,\n}\n\n// Represents the filter and pagination request sent to the backend\nexport interface ProductListPagingRequest {\n  storeId?: number;\n  categoryId?: number;\n  includeChildren?: boolean;\n  brandId?: number;\n  keyword?: string;\n  priceMin?: number;\n  priceMax?: number;\n  onlyInStock?: boolean;\n  isActive?: boolean;\n  sort?: ProductSortEnum;\n  pageNumber?: number;\n  pageSize?: number;\n}\n\nexport interface Product {\n  id: string;\n  name: string;\n  category: string;\n  price: number;\n  originalPrice?: number;\n  discount?: number;\n  image: string;\n  images?: string[];\n  rating: number;\n  reviewCount: number;\n  description?: string;\n  specs?: ProductSpecs;\n  inStock: boolean;\n  quantity?: number;\n  badge?: 'NEW' | 'HOT' | 'SALE' | 'PRO';\n  gift?: string;\n  soldCount?: number;\n}\n\nexport interface ProductSpecs {\n  cpu?: string;\n  gpu?: string;\n  ram?: string;\n  storage?: string;\n  display?: string;\n  [key: string]: string | undefined;\n}\n\n/* The interfaces below are kept for potential compatibility with mock data or other parts of the app but are superseded by ProductListPagingRequest for the new API endpoint. */\n\nexport interface ProductFilter {\n  category?: string;\n  priceMin?: number;\n  priceMax?: number;\n  rating?: number;\n  inStock?: boolean;\n  search?: string;\n}\n\nexport interface ProductSort {\n  field: 'price' | 'rating' | 'newest' | 'popular';\n  order: 'asc' | 'desc';\n}\n\n"
+        }
+    ]
+}

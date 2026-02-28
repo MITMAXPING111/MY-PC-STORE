@@ -1,0 +1,18 @@
+{
+    "sourceFile": "fe_pc_user/src/components/category/CategoryCard.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764844673124,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764844673124,
+            "name": "Commit-0",
+            "content": "import React from 'react';\nimport { Category } from '@/types/category';\nimport * as LucideIcons from 'lucide-react';\nimport { Link } from 'react-router-dom';\n\ninterface CategoryCardProps {\n  category: Category;\n}\n\nexport const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {\n  // Safely get the icon component\n  const getIcon = (iconName?: string | null): React.ComponentType<any> => {\n    if (!iconName) {\n      return LucideIcons.Package; // Return a default icon if name is missing\n    }\n\n    const icons: Record<string, React.ComponentType<any>> = {\n      monitor: LucideIcons.Monitor,\n      laptop: LucideIcons.Laptop,\n      tv: LucideIcons.Tv,\n      cpu: LucideIcons.Cpu,\n      circuitboard: LucideIcons.CircuitBoard,\n      memorystick: LucideIcons.MemoryStick,\n      harddrive: LucideIcons.HardDrive,\n      keyboard: LucideIcons.Keyboard,\n      mouse: LucideIcons.Mouse,\n      headphones: LucideIcons.Headphones,\n      package: LucideIcons.Package,\n      box: LucideIcons.Box,\n      zap: LucideIcons.Zap,\n      power: LucideIcons.Power,\n      fan: LucideIcons.Fan,\n      thermometer: LucideIcons.Thermometer,\n      gamepad2: LucideIcons.Gamepad2,\n    };\n\n    const IconComponent = icons[iconName.toLowerCase()];\n    return IconComponent || LucideIcons.Package; // Fallback to default icon\n  };\n\n  const Icon = getIcon(category.icon);\n\n  return (\n    <Link\n      to={`/categories/${category.id}`}\n      className=\"flex flex-col items-center p-3 bg-white rounded-xl hover:shadow-md transition border border-gray-100 group\"\n    >\n      <div\n        className={`w-12 h-12 bg-gradient-to-br rounded-lg flex items-center justify-center text-white mb-2 group-hover:scale-110 transition`}\n        style={{\n          backgroundImage: `linear-gradient(to bottom right, ${category.color || '#ef4444'}, ${category.color || '#f97316'})`,\n        }}\n      >\n        <Icon className=\"w-6 h-6\" />\n      </div>\n      <span className=\"text-xs text-center font-medium\">{category.name}</span>\n    </Link>\n  );\n};\n\n"
+        }
+    ]
+}

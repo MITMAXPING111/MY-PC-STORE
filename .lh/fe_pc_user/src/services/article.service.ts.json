@@ -1,0 +1,50 @@
+{
+    "sourceFile": "fe_pc_user/src/services/article.service.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 8,
+            "patches": [
+                {
+                    "date": 1764842712252,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764843066476,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,9 @@\n import axios from 'axios';\n import { Article, ArticlesResponse, ArticlesPagingResponse } from '@/types/article';\n+import { API_CONFIG } from '@/config/api.config';\n \n-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1';\n+const API_BASE_URL = API_CONFIG.BASE_URL;\n \n const api = axios.create({\n   baseURL: API_BASE_URL,\n });\n"
+                },
+                {
+                    "date": 1764843363379,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,10 +1,8 @@\n import axios from 'axios';\n import { Article, ArticlesResponse, ArticlesPagingResponse } from '@/types/article';\n-import { API_CONFIG } from '@/config/api.config';\n+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1';\n \n-const API_BASE_URL = API_CONFIG.BASE_URL;\n-\n const api = axios.create({\n   baseURL: API_BASE_URL,\n });\n \n"
+                },
+                {
+                    "date": 1764843420414,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,10 @@\n import axios from 'axios';\n import { Article, ArticlesResponse, ArticlesPagingResponse } from '@/types/article';\n-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1';\n+import { API_CONFIG } from '@/config/api.config';\n \n+const API_BASE_URL = API_CONFIG.BASE_URL;\n+\n const api = axios.create({\n   baseURL: API_BASE_URL,\n });\n \n"
+                },
+                {
+                    "date": 1764844135724,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,14 +1,7 @@\n-import axios from 'axios';\n+import api from './api';\n import { Article, ArticlesResponse, ArticlesPagingResponse } from '@/types/article';\n-import { API_CONFIG } from '@/config/api.config';\n \n-const API_BASE_URL = API_CONFIG.BASE_URL;\n-\n-const api = axios.create({\n-  baseURL: API_BASE_URL,\n-});\n-\n export const articleService = {\n   getAll: async () => {\n     const response = await api.get<ArticlesResponse>('/articles');\n     if (response.data.success && Array.isArray(response.data.data)) {\n"
+                },
+                {
+                    "date": 1764852142817,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -27,8 +27,16 @@\n     }\n     throw new Error(response.data.message || 'Failed to fetch article');\n   },\n \n+  getBySlug: async (slug: string) => {\n+    const response = await api.get<ArticlesResponse>(`/articles/slug/${slug}`);\n+    if (response.data.success) {\n+      return response.data.data as Article;\n+    }\n+    throw new Error(response.data.message || 'Failed to fetch article by slug');\n+  },\n+\n   getByStoreId: async (storeId: number, pageNumber: number = 1, pageSize: number = 10) => {\n     const response = await api.get<ArticlesPagingResponse>(`/articles/store/${storeId}/paging`, {\n       params: { pageNumber, pageSize },\n     });\n"
+                },
+                {
+                    "date": 1764852229938,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -27,16 +27,8 @@\n     }\n     throw new Error(response.data.message || 'Failed to fetch article');\n   },\n \n-  getBySlug: async (slug: string) => {\n-    const response = await api.get<ArticlesResponse>(`/articles/slug/${slug}`);\n-    if (response.data.success) {\n-      return response.data.data as Article;\n-    }\n-    throw new Error(response.data.message || 'Failed to fetch article by slug');\n-  },\n-\n   getByStoreId: async (storeId: number, pageNumber: number = 1, pageSize: number = 10) => {\n     const response = await api.get<ArticlesPagingResponse>(`/articles/store/${storeId}/paging`, {\n       params: { pageNumber, pageSize },\n     });\n"
+                },
+                {
+                    "date": 1764852514228,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -73,5 +73,11 @@\n     throw new Error(response.data.message || 'Failed to update article');\n   },\n \n   delete: async (id: number) => {\n-    const response = \n\\ No newline at end of file\n+    const response = await api.delete<ArticlesResponse>(`/articles/${id}`);\n+    if (!response.data.success) {\n+      throw new Error(response.data.message || 'Failed to delete article');\n+    }\n+  },\n+};\n+\n"
+                },
+                {
+                    "date": 1764853291532,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -20,11 +20,12 @@\n     }\n     throw new Error(response.data.message || 'Failed to fetch articles');\n   },\n \n-  getById: async (id: number) => {\n+  getById: async (id: number): Promise<Article> => {\n     const response = await api.get<ArticlesResponse>(`/articles/${id}`);\n-    if (response.data.success) {\n+    if (response.data && response.data.success) {\n+      // Backend trả về một đối tượng, không phải mảng, nên ta ép kiểu trực tiếp\n       return response.data.data as Article;\n     }\n     throw new Error(response.data.message || 'Failed to fetch article');\n   },\n"
+                }
+            ],
+            "date": 1764842712252,
+            "name": "Commit-0",
+            "content": "import axios from 'axios';\nimport { Article, ArticlesResponse, ArticlesPagingResponse } from '@/types/article';\n\nconst API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1';\n\nconst api = axios.create({\n  baseURL: API_BASE_URL,\n});\n\nexport const articleService = {\n  getAll: async () => {\n    const response = await api.get<ArticlesResponse>('/articles');\n    if (response.data.success && Array.isArray(response.data.data)) {\n      return response.data.data;\n    }\n    throw new Error(response.data.message || 'Failed to fetch articles');\n  },\n\n  getAllPaging: async (pageNumber: number = 1, pageSize: number = 10) => {\n    const response = await api.get<ArticlesPagingResponse>('/articles/paging', {\n      params: { pageNumber, pageSize },\n    });\n    if (response.data.success) {\n      return response.data.data;\n    }\n    throw new Error(response.data.message || 'Failed to fetch articles');\n  },\n\n  getById: async (id: number) => {\n    const response = await api.get<ArticlesResponse>(`/articles/${id}`);\n    if (response.data.success) {\n      return response.data.data as Article;\n    }\n    throw new Error(response.data.message || 'Failed to fetch article');\n  },\n\n  getByStoreId: async (storeId: number, pageNumber: number = 1, pageSize: number = 10) => {\n    const response = await api.get<ArticlesPagingResponse>(`/articles/store/${storeId}/paging`, {\n      params: { pageNumber, pageSize },\n    });\n    if (response.data.success) {\n      return response.data.data;\n    }\n    throw new Error(response.data.message || 'Failed to fetch articles');\n  },\n\n  search: async (keyword: string) => {\n    const response = await api.get<ArticlesResponse>('/articles/search', {\n      params: { keyword },\n    });\n    if (response.data.success && Array.isArray(response.data.data)) {\n      return response.data.data;\n    }\n    throw new Error(response.data.message || 'Failed to search articles');\n  },\n\n  getTotal: async () => {\n    const response = await api.get<ArticlesResponse>('/articles/total');\n    if (response.data.success) {\n      return response.data.data;\n    }\n    throw new Error(response.data.message || 'Failed to fetch total');\n  },\n\n  create: async (article: Omit<Article, 'id' | 'createdAt' | 'updatedAt'>) => {\n    const response = await api.post<ArticlesResponse>('/articles', article);\n    if (response.data.success) {\n      return response.data.data as Article;\n    }\n    throw new Error(response.data.message || 'Failed to create article');\n  },\n\n  update: async (id: number, article: Partial<Article>) => {\n    const response = await api.put<ArticlesResponse>(`/articles/${id}`, article);\n    if (response.data.success) {\n      return response.data.data as Article;\n    }\n    throw new Error(response.data.message || 'Failed to update article');\n  },\n\n  delete: async (id: number) => {\n    const response = await api.delete<ArticlesResponse>(`/articles/${id}`);\n    if (!response.data.success) {\n      throw new Error(response.data.message || 'Failed to delete article');\n    }\n  },\n};\n\n"
+        }
+    ]
+}

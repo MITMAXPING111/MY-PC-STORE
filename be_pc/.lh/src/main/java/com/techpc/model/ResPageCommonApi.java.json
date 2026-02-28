@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/main/java/com/techpc/model/ResPageCommonApi.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764742650001,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764742650001,
+            "name": "Commit-0",
+            "content": "package com.techpc.model;\r\n\r\nimport lombok.AllArgsConstructor;\r\nimport lombok.Getter;\r\nimport lombok.NoArgsConstructor;\r\nimport lombok.Setter;\r\n\r\n@Getter\r\n@Setter\r\n@NoArgsConstructor\r\n@AllArgsConstructor\r\npublic class ResPageCommonApi<T> {\r\n    private T data;\r\n    private int current;\r\n    private int pageSize;\r\n    private long total;\r\n}\r\n"
+        }
+    ]
+}

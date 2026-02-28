@@ -1,0 +1,18 @@
+{
+    "sourceFile": ".vscode/settings.json",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764852089287,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764852089287,
+            "name": "Commit-0",
+            "content": "{\r\n    \"[java]\": {\r\n        \"editor.suggest.snippetsPreventQuickSuggestions\": false,\r\n        \"editor.codeActionsOnSave\": {\r\n            \"source.organizeImports\": \"never\"\r\n        }\r\n    }\r\n}"
+        }
+    ]
+}

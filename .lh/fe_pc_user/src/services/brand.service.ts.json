@@ -1,0 +1,30 @@
+{
+    "sourceFile": "fe_pc_user/src/services/brand.service.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1764844281072,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764857582758,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,10 +1,11 @@\n import api from './api';\n import { Brand } from '@/types/brand';\n+import { PaginatedResponse } from '@/types/api';\n \n export const brandService = {\n   getAll: async () => {\n-    const response = await api.get<Brand[]>('/brands');\n+    const response = await api.get<PaginatedResponse<Brand>>('/brands');\n     return response.data;\n   },\n \n   getById: async (id: string) => {\n"
+                },
+                {
+                    "date": 1764857595664,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,11 +1,10 @@\n import api from './api';\n import { Brand } from '@/types/brand';\n-import { PaginatedResponse } from '@/types/api';\n \n export const brandService = {\n   getAll: async () => {\n-    const response = await api.get<PaginatedResponse<Brand>>('/brands');\n+    const response = await api.get<Brand[]>('/brands');\n     return response.data;\n   },\n \n   getById: async (id: string) => {\n"
+                },
+                {
+                    "date": 1764857817820,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,29 +1,51 @@\n import api from './api';\n import { Brand } from '@/types/brand';\n \n+interface ApiResponse<T> {\n+  success: boolean;\n+  message: string;\n+  statusCode: number;\n+  data: T;\n+}\n+\n export const brandService = {\n   getAll: async () => {\n-    const response = await api.get<Brand[]>('/brands');\n-    return response.data;\n+    const response = await api.get<ApiResponse<Brand[]>>('/brands');\n+    if (response.data.success && response.data.data) {\n+      return response.data.data;\n+    }\n+    throw new Error(response.data.message || 'Failed to fetch brands');\n   },\n \n-  getById: async (id: string) => {\n-    const response = await api.get<Brand>(`/brands/${id}`);\n-    return response.data;\n+  getById: async (id: string | number) => {\n+    const response = await api.get<ApiResponse<Brand>>(`/brands/${id}`);\n+    if (response.data.success && response.data.data) {\n+      return response.data.data;\n+    }\n+    throw new Error(response.data.message || 'Failed to fetch brand');\n   },\n \n   create: async (brand: Omit<Brand, 'id'>) => {\n-    const response = await api.post<Brand>('/brands', brand);\n-    return response.data;\n+    const response = await api.post<ApiResponse<Brand>>('/brands', brand);\n+    if (response.data.success && response.data.data) {\n+      return response.data.data;\n+    }\n+    throw new Error(response.data.message || 'Failed to create brand');\n   },\n \n-  update: async (id: string, brand: Partial<Brand>) => {\n-    const response = await api.put<Brand>(`/brands/${id}`, brand);\n-    return response.data;\n+  update: async (id: string | number, brand: Partial<Brand>) => {\n+    const response = await api.put<ApiResponse<Brand>>(`/brands/${id}`, brand);\n+    if (response.data.success && response.data.data) {\n+      return response.data.data;\n+    }\n+    throw new Error(response.data.message || 'Failed to update brand');\n   },\n \n-  delete: async (id: string) => {\n-    await api.delete(`/brands/${id}`);\n+  delete: async (id: string | number) => {\n+    const response = await api.delete<ApiResponse<null>>(`/brands/${id}`);\n+    if (!response.data.success) {\n+      throw new Error(response.data.message || 'Failed to delete brand');\n+    }\n   },\n };\n \n"
+                }
+            ],
+            "date": 1764844281072,
+            "name": "Commit-0",
+            "content": "import api from './api';\nimport { Brand } from '@/types/brand';\n\nexport const brandService = {\n  getAll: async () => {\n    const response = await api.get<Brand[]>('/brands');\n    return response.data;\n  },\n\n  getById: async (id: string) => {\n    const response = await api.get<Brand>(`/brands/${id}`);\n    return response.data;\n  },\n\n  create: async (brand: Omit<Brand, 'id'>) => {\n    const response = await api.post<Brand>('/brands', brand);\n    return response.data;\n  },\n\n  update: async (id: string, brand: Partial<Brand>) => {\n    const response = await api.put<Brand>(`/brands/${id}`, brand);\n    return response.data;\n  },\n\n  delete: async (id: string) => {\n    await api.delete(`/brands/${id}`);\n  },\n};\n\n"
+        }
+    ]
+}

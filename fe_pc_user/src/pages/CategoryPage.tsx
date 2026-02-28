@@ -1,0 +1,232 @@
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { Container } from '@/components/layout/Container';
+import { categoryService } from '@/services/category.service';
+import { productService } from '@/services/product.service';
+import { Category } from '@/types/category';
+import { Product, PaginatedResponse, ProductListPagingRequest, ProductSortEnum } from '@/types/product';
+import { ProductCard } from '@/components/product/ProductCard';
+import { PriceRangeFilter } from '@/components/product/PriceRangeFilter';
+import { Pagination } from '@/components/common/Pagination';
+import { useCartStore } from '@/store/cart.store';
+import { useWishlistStore } from '@/store/wishlist.store';
+
+export const CategoryPage: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const [category, setCategory] = useState<Category | null>(null);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [pagination, setPagination] = useState<Omit<PaginatedResponse<Product>, 'data'>>({ current: 1, pageSize: 12, total: 0 });
+  const [filters, setFilters] = useState<ProductListPagingRequest>({ categoryId: Number(id), pageNumber: 1, pageSize: 12 });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const addItemToCart = useCartStore(state => state.addItem);
+  const addItemToWishlist = useWishlistStore(state => state.addItem);
+
+  // Visible list guard at render time as a final safety net
+  const visibleProducts = React.useMemo(() => {
+    if ((filters.priceMin == null) && (filters.priceMax == null)) return products;
+    const min = filters.priceMin ?? -Infinity;
+    const max = filters.priceMax ?? Infinity;
+    // For safety if a top-bound like 1tr,2tr,... is used as inclusive in some places
+    const EXCLUSIVE_TOPS = new Set([1000000, 2000000, 5000000, 7000000, 10000000, 15000000, 20000000]);
+    const useExclusive = filters.priceMax != null && EXCLUSIVE_TOPS.has(filters.priceMax);
+    return products.filter(p => {
+      const v = typeof p.price === 'number' ? p.price : Number(String((p as any).price).replace(/[^0-9]/g, ''));
+      if (Number.isNaN(v)) return false;
+      return useExclusive ? (v >= min && v < (filters.priceMax as number)) : (v >= min && v <= max);
+    });
+  }, [products, filters.priceMin, filters.priceMax]);
+
+  useEffect(() => {
+    const parseVndToNumber = (value: unknown): number | null => {
+      if (typeof value === 'number') return value;
+      if (typeof value === 'string') {
+        const digits = value.replace(/[^0-9]/g, '');
+        if (!digits) return null;
+        return Number(digits);
+      }
+      return null;
+    };
+
+    const fetchPageData = async () => {
+      if (!id) return;
+
+      setLoading(true);
+      setError(null);
+
+      try {
+        // Fetch category details and products concurrently
+        const [categoryDetails, productResponse] = await Promise.all([
+          categoryService.getById(Number(id)),
+          productService.listPaging(filters),
+        ]);
+
+        setCategory(categoryDetails);
+
+        // Map API schema -> UI Product schema, normalize price fields
+        const raw: any[] = (productResponse.data as any[]) || [];
+        let mapped: Product[] = raw.map((rp: any) => {
+          const apiPrice = typeof rp.price === 'number' ? rp.price : parseVndToNumber(rp.price) ?? 0;
+          const apiDiscountPrice = typeof rp.discountPrice === 'number' ? rp.discountPrice : parseVndToNumber(rp.discountPrice);
+          const effective = typeof apiDiscountPrice === 'number' && apiDiscountPrice > 0 ? apiDiscountPrice : apiPrice;
+          const original = typeof apiDiscountPrice === 'number' && apiDiscountPrice > 0 ? apiPrice : undefined;
+          const discount = original ? Math.max(0, Math.round((1 - effective / (original || 1)) * 100)) : undefined;
+          const image = rp.featuredImage || rp.image || '';
+          return {
+            id: String(rp.productId ?? rp.id ?? Math.random()),
+            name: rp.productName ?? rp.name ?? '',
+            category: rp.categoryName ?? rp.category ?? '',
+            price: effective,
+            originalPrice: original,
+            discount,
+            image,
+            images: rp.images,
+            rating: rp.rating ?? 0,
+            reviewCount: rp.reviewCount ?? 0,
+            description: rp.description,
+            specs: rp.specifications ?? rp.specs,
+            inStock: (rp.quantity ?? 0) > 0,
+            quantity: rp.quantity,
+            badge: rp.badge,
+            gift: rp.gift,
+            soldCount: rp.salesCount ?? rp.soldCount,
+          } as Product;
+        });
+
+        // FE guard: ensure list respects the displayed (effective) price
+        if ((filters.priceMin !== undefined && filters.priceMin !== null) || (filters.priceMax !== undefined && filters.priceMax !== null)) {
+          const min = filters.priceMin ?? -Infinity;
+          const max = filters.priceMax ?? Infinity;
+          const EXCLUSIVE_TOPS = new Set([1000000, 2000000, 5000000, 7000000, 10000000, 15000000, 20000000]);
+          const useExclusive = filters.priceMax != null && EXCLUSIVE_TOPS.has(filters.priceMax);
+          mapped = mapped.filter((p) => {
+            const v = typeof p.price === 'number' ? p.price : parseVndToNumber((p as any).price);
+            if (v == null) return false;
+            if (useExclusive) {
+              return v >= min && v < (filters.priceMax as number);
+            }
+            return v >= min && v <= max;
+          });
+        }
+
+        setProducts(mapped);
+        setPagination({
+          current: productResponse.current,
+          pageSize: productResponse.pageSize,
+          total: mapped.length,
+        });
+
+      } catch (err) {
+        const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
+        console.error('Failed to fetch category data:', errorMessage);
+        setError(errorMessage);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPageData();
+  }, [id, filters]);
+
+  const handleFilterChange = (name: string, value: any) => {
+    setFilters(prevFilters => ({
+      ...prevFilters,
+      [name]: value,
+      pageNumber: 1
+    }));
+  };
+
+  const handlePriceRangeChange = (range: { min?: number; max?: number }) => {
+    setFilters(prevFilters => ({
+      ...prevFilters,
+      priceMin: range.min,
+      priceMax: range.max,
+      pageNumber: 1
+    }));
+  };
+
+  const handlePageChange = (page: number) => {
+    setFilters(prevFilters => ({ ...prevFilters, pageNumber: page }));
+  };
+
+  if (loading) {
+    return <div className="text-center py-10">Đang tải...</div>;
+  }
+
+  if (error) {
+    return <div className="text-center py-10 text-red-500">Lỗi: {error}</div>;
+  }
+
+  if (!category) {
+    return (
+      <Container className="py-8">
+        <h1 className="text-3xl font-bold mb-4">Danh mục không tồn tại</h1>
+        <p className="text-gray-500 text-sm mt-2">Không tìm thấy danh mục.</p>
+      </Container>
+    );
+  }
+
+  return (
+    <div className="py-6">
+      <Container>
+        <h1 className="text-3xl font-bold mb-4">{category.name}</h1>
+        {category.description && (
+          <p className="text-gray-600 mb-6">{category.description}</p>
+        )}
+
+        <div className="bg-white p-4 rounded-xl border border-gray-100 mb-6">
+          <div className="space-y-4">
+            <PriceRangeFilter
+              selectedRange={{ min: filters.priceMin, max: filters.priceMax }}
+              onRangeChange={handlePriceRangeChange}
+            />
+          </div>
+        </div>
+
+        <div className="flex-1">
+          <div className="flex justify-between items-center mb-4">
+            <p>Hiển thị {visibleProducts.length} trong tổng số {pagination.total} sản phẩm.</p>
+            {/* Sort Order */}
+            <select
+              name="sort"
+              value={filters.sort || ''}
+              onChange={(e) => handleFilterChange(e.target.name, e.target.value ? Number(e.target.value) : undefined)}
+              className="border-gray-300 rounded-md shadow-sm text-sm"
+            >
+              <option value="">Sắp xếp</option>
+              <option value={ProductSortEnum.Newest}>Mới nhất</option>
+              <option value={ProductSortEnum.PriceAsc}>Giá tăng dần</option>
+              <option value={ProductSortEnum.PriceDesc}>Giá giảm dần</option>
+              <option value={ProductSortEnum.BestSeller}>Bán chạy</option>
+              <option value={ProductSortEnum.MostViewed}>Xem nhiều</option>
+            </select>
+          </div>
+
+          {visibleProducts.length === 0 ? (
+            <p className="text-gray-500 text-sm text-center py-10">Chưa có sản phẩm cho danh mục này.</p>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                {visibleProducts.map(product => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onAddToCart={() => addItemToCart(product, 1)}
+                    onAddToWishlist={() => addItemToWishlist(product)}
+                  />
+                ))}
+              </div>
+              <Pagination
+                current={pagination.current}
+                pageSize={pagination.pageSize}
+                total={pagination.total}
+                onPageChange={handlePageChange}
+              />
+            </>
+          )}
+        </div>
+      </Container>
+    </div>
+  );
+};
+

@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/modules/home/NewsSection.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764687276040,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764687276040,
+            "name": "Commit-0",
+            "content": "import React, { useEffect, useState } from 'react';\nimport { Container } from '@/components/layout/Container';\nimport { SectionTitle } from '@/components/common/SectionTitle';\nimport { ArticleCard } from '@/components/article/ArticleCard';\nimport { Article } from '@/types/article';\nimport { articleService } from '@/services/article.service';\nimport { mockArticles } from '@/data';\n\nexport const NewsSection: React.FC = () => {\n  const [articles, setArticles] = useState<Article[]>([]);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    const fetchArticles = async () => {\n      try {\n        // Try to fetch from API first\n        const data = await articleService.getAll();\n        setArticles(data.slice(0, 4));\n      } catch (error) {\n        console.error('Failed to fetch articles:', error);\n        // Fallback to mock data\n        setArticles(mockArticles.slice(0, 4));\n      } finally {\n        setLoading(false);\n      }\n    };\n\n    fetchArticles();\n  }, []);\n\n  if (loading) return <div>Loading...</div>;\n\n  return (\n    <section className=\"py-6\">\n      <Container>\n        <SectionTitle title=\"Tin tức &amp; Đánh giá\" viewAllLink=\"/articles\" />\n        <div className=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4\">\n          {articles.map((article) => (\n            <ArticleCard key={article.id} article={article} />\n          ))}\n        </div>\n      </Container>\n    </section>\n  );\n};\n\n"
+        }
+    ]
+}

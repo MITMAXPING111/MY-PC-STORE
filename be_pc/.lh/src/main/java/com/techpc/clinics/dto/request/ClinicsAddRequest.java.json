@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/main/java/com/techpc/clinics/dto/request/ClinicsAddRequest.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764742545239,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764742545239,
+            "name": "Commit-0",
+            "content": "package com.techpc.clinics.dto.request;\n\nimport lombok.Getter;\nimport lombok.Setter;\n\n@Getter\n@Setter\npublic class ClinicsAddRequest {\n    private String clinicName;\n    private String clinicCode;\n    private String address;\n    private String phone;\n    private String email;\n    private String website;\n    private String description;\n    private String logo;\n    private Boolean isActive;\n}\n"
+        }
+    ]
+}

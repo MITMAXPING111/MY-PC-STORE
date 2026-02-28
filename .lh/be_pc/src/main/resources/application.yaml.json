@@ -1,0 +1,18 @@
+{
+    "sourceFile": "be_pc/src/main/resources/application.yaml",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1766477761951,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1766477761951,
+            "name": "Commit-0",
+            "content": "server:\n  port: 8080\n\nspring:\n  datasource:\n    url: jdbc:sqlserver://localhost:1433;databaseName=TechPC;encrypt=false;trustServerCertificate=true;\n    username: TechPc\n    password: \"123456!\"\n    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver\n\n  jackson:\n    default-property-inclusion: always\n\n  jpa:\n    hibernate:\n      ddl-auto: none\n    show-sql: true\n    properties:\n      hibernate:\n        format_sql: true\n    open-in-view: false\n  mail:\n    host: smtp.gmail.com\n    port: 587\n    username: bacmyhospital@gmail.com\n    password: ifphlouhnoqsmdf\n    properties:\n      mail:\n        smtp:\n          auth: true\n          starttls:\n            enable: true\n\njwt:\n  signerKey: VRbbEOYf2OgJKYz6HO2CvZsQJkhr7WTv2jxlUzuoYUtFj7eeMWjaDXHkHvl1GRk4uRz3LrcBpW1qqXtZRVk5UA==\n  valid-duration: 3600 # in second\n  refreshable-duration: 36000 # in seconds\n\nspringdoc:\n  api-docs:\n    path: /api-docs\n  swagger-ui:\n    path: /swagger-ui.html\n"
+        }
+    ]
+}

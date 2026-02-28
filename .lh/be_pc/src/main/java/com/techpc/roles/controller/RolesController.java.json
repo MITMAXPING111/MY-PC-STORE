@@ -1,0 +1,18 @@
+{
+    "sourceFile": "be_pc/src/main/java/com/techpc/roles/controller/RolesController.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1766548759202,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1766548759202,
+            "name": "Commit-0",
+            "content": "package com.techpc.roles.controller;\n\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.security.access.prepost.PreAuthorize;\nimport org.springframework.web.bind.annotation.*;\n\nimport com.techpc.roles.dto.request.RolesAddRequest;\nimport com.techpc.roles.dto.request.RolesSearchRequest;\nimport com.techpc.roles.dto.request.RolesUpdateRequest;\nimport com.techpc.roles.service.RolesService;\nimport com.techpc.model.ApiResponse;\n\n@RestController\n@RequestMapping(\"/api/v1/roles\")\npublic class RolesController {\n\n    private final RolesService rolesService;\n\n    public RolesController(RolesService rolesService) {\n        this.rolesService = rolesService;\n    }\n\n    @PostMapping\n    @PreAuthorize(\"hasRole('ADMIN')\") // Chỉ Admin mới được tạo role mới\n    public ResponseEntity<?> add(@RequestBody RolesAddRequest request) {\n        ApiResponse<?> result = rolesService.add(request);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @PutMapping(\"/{id}\")\n    @PreAuthorize(\"hasRole('ADMIN')\") // Chỉ Admin mới được cập nhật role\n    public ResponseEntity<?> update(@PathVariable Integer id, @RequestBody RolesUpdateRequest request) {\n        request.setRoleId(id);\n        ApiResponse<?> result = rolesService.update(request);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @DeleteMapping(\"/{id}\")\n    @PreAuthorize(\"hasRole('ADMIN')\") // Chỉ Admin mới được xóa role\n    public ResponseEntity<?> delete(@PathVariable Integer id) {\n        ApiResponse<?> result = rolesService.delete(id);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @GetMapping\n    @PreAuthorize(\"hasAnyRole('ADMIN', 'MANAGER')\") // Admin và Manager được xem danh sách role\n    public ResponseEntity<?> getAll() {\n        ApiResponse<?> result = rolesService.getAll();\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @GetMapping(\"/{id}\")\n    @PreAuthorize(\"hasAnyRole('ADMIN', 'MANAGER')\") // Admin và Manager được xem chi tiết role\n    public ResponseEntity<?> getByID(@PathVariable Integer id) {\n        ApiResponse<?> result = rolesService.getByID(id);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @GetMapping(\"/total\")\n    @PreAuthorize(\"hasAnyRole('ADMIN', 'MANAGER')\") // Admin và Manager được xem tổng số role\n    public ResponseEntity<?> getTotal() {\n        ApiResponse<?> result = rolesService.getTotal();\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n\n    @GetMapping(\"/search\")\n    @PreAuthorize(\"hasAnyRole('ADMIN', 'MANAGER')\") // Admin và Manager được tìm kiếm role\n    public ResponseEntity<?> search(@RequestParam String keyword) {\n        RolesSearchRequest request = new RolesSearchRequest();\n        request.setKeyword(keyword);\n        ApiResponse<?> result = rolesService.search(request);\n        return ResponseEntity.status(result.getStatusCode()).body(result);\n    }\n}\n\n"
+        }
+    ]
+}

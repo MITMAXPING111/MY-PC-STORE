@@ -1,0 +1,30 @@
+{
+    "sourceFile": "src/pages/HomePage.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1764687049147,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764689534012,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,9 +6,9 @@\n import { ProductGrid } from '@/modules/home/ProductGrid';\n import { BuildPCBanner } from '@/modules/home/BuildPCBanner';\n import { BrandGrid } from '@/modules/home/BrandGrid';\n import { NewsSection } from '@/modules/home/NewsSection';\n-import { mockPCGamingProducts } from '@/data';\n+import { mockBestsellingProducts, mockFlashSaleProducts } from '@/data';\n \n export const HomePage: React.FC = () => {\n   return (\n     <>\n"
+                },
+                {
+                    "date": 1764689550926,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -14,13 +14,13 @@\n     <>\n       <HeroBanner />\n       <Features />\n       <CategoryGrid />\n-      <FlashSale />\n+      <FlashSale products={mockFlashSaleProducts} />\n       <ProductGrid\n-        title=\"PC Gaming bán chạy\"\n+        title=\"Sản phẩm bán chạy\"\n         viewAllLink=\"/products\"\n-        mockData={mockPCGamingProducts}\n+        products={mockBestsellingProducts}\n       />\n       <BuildPCBanner />\n       <BrandGrid />\n       <NewsSection />\n"
+                },
+                {
+                    "date": 1764690028500,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,21 +6,21 @@\n import { ProductGrid } from '@/modules/home/ProductGrid';\n import { BuildPCBanner } from '@/modules/home/BuildPCBanner';\n import { BrandGrid } from '@/modules/home/BrandGrid';\n import { NewsSection } from '@/modules/home/NewsSection';\n-import { mockBestsellingProducts, mockFlashSaleProducts } from '@/data';\n+import { mockPCGamingProducts } from '@/data';\n \n export const HomePage: React.FC = () => {\n   return (\n     <>\n       <HeroBanner />\n       <Features />\n       <CategoryGrid />\n-      <FlashSale products={mockFlashSaleProducts} />\n+      <FlashSale />\n       <ProductGrid\n-        title=\"Sản phẩm bán chạy\"\n+        title=\"PC Gaming bán chạy\"\n         viewAllLink=\"/products\"\n-        products={mockBestsellingProducts}\n+        mockData={mockPCGamingProducts}\n       />\n       <BuildPCBanner />\n       <BrandGrid />\n       <NewsSection />\n"
+                }
+            ],
+            "date": 1764687049147,
+            "name": "Commit-0",
+            "content": "import React from 'react';\nimport { HeroBanner } from '@/modules/home/HeroBanner';\nimport { Features } from '@/modules/home/Features';\nimport { CategoryGrid } from '@/modules/home/CategoryGrid';\nimport { FlashSale } from '@/modules/home/FlashSale';\nimport { ProductGrid } from '@/modules/home/ProductGrid';\nimport { BuildPCBanner } from '@/modules/home/BuildPCBanner';\nimport { BrandGrid } from '@/modules/home/BrandGrid';\nimport { NewsSection } from '@/modules/home/NewsSection';\nimport { mockPCGamingProducts } from '@/data';\n\nexport const HomePage: React.FC = () => {\n  return (\n    <>\n      <HeroBanner />\n      <Features />\n      <CategoryGrid />\n      <FlashSale />\n      <ProductGrid\n        title=\"PC Gaming bán chạy\"\n        viewAllLink=\"/products\"\n        mockData={mockPCGamingProducts}\n      />\n      <BuildPCBanner />\n      <BrandGrid />\n      <NewsSection />\n    </>\n  );\n};\n\n"
+        }
+    ]
+}

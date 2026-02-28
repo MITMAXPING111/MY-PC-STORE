@@ -1,0 +1,66 @@
+{
+    "sourceFile": "fe_pc_user/src/pages/HomePage.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 12,
+            "patches": [
+                {
+                    "date": 1764843570081,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764843603520,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -22,9 +22,9 @@\n         mockData={mockPCGamingProducts}\n       />\n       <BuildPCBanner />\n       <BrandGrid />\n-      {/* <NewsSection /> */}\n+      <NewsSection />\n     </>\n   );\n };\n \n"
+                },
+                {
+                    "date": 1764843711956,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,9 +5,9 @@\n import { FlashSale } from '@/modules/home/FlashSale';\n import { ProductGrid } from '@/modules/home/ProductGrid';\n import { BuildPCBanner } from '@/modules/home/BuildPCBanner';\n import { BrandGrid } from '@/modules/home/BrandGrid';\n-import { NewsSection } from '@/modules/home/NewsSection';\n+// import { NewsSection } from '@/modules/home/NewsSection';\n import { mockPCGamingProducts } from '@/data';\n \n export const HomePage: React.FC = () => {\n   return (\n"
+                },
+                {
+                    "date": 1764843727572,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,30 @@\n+import React from 'react';\n+import { HeroBanner } from '@/modules/home/HeroBanner';\n+import { Features } from '@/modules/home/Features';\n+import { CategoryGrid } from '@/modules/home/CategoryGrid';\n+import { FlashSale } from '@/modules/home/FlashSale';\n+import { ProductGrid } from '@/modules/home/ProductGrid';\n+import { BuildPCBanner } from '@/modules/home/BuildPCBanner';\n+import { BrandGrid } from '@/modules/home/BrandGrid';\n+// import { NewsSection } from '@/modules/home/NewsSection';\n+import { mockPCGamingProducts } from '@/data';\n+\n+export const HomePage: React.FC = () => {\n+  return (\n+    <>\n+      <HeroBanner />\n+      <Features />\n+      <CategoryGrid />\n+      <FlashSale />\n+      <ProductGrid\n+        title=\"PC Gaming bán chạy\"\n+        viewAllLink=\"/products\"\n+        mockData={mockPCGamingProducts}\n+      />\n+      <BuildPCBanner />\n+      <BrandGrid />\n+      {/* <NewsSection /> */}\n+    </>\n+  );\n+};\n+\n"
+                },
+                {
+                    "date": 1764843912390,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,9 +5,9 @@\n import { FlashSale } from '@/modules/home/FlashSale';\n import { ProductGrid } from '@/modules/home/ProductGrid';\n import { BuildPCBanner } from '@/modules/home/BuildPCBanner';\n import { BrandGrid } from '@/modules/home/BrandGrid';\n-// import { NewsSection } from '@/modules/home/NewsSection';\n+import { NewsSection } from '@/modules/home/NewsSection';\n import { mockPCGamingProducts } from '@/data';\n \n export const HomePage: React.FC = () => {\n   return (\n"
+                },
+                {
+                    "date": 1764843926816,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -22,9 +22,9 @@\n         mockData={mockPCGamingProducts}\n       />\n       <BuildPCBanner />\n       <BrandGrid />\n-      {/* <NewsSection /> */}\n+      <NewsSection />\n     </>\n   );\n };\n \n"
+                },
+                {
+                    "date": 1765541832734,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,9 +6,8 @@\n import { ProductGrid } from '@/modules/home/ProductGrid';\n import { BuildPCBanner } from '@/modules/home/BuildPCBanner';\n import { BrandGrid } from '@/modules/home/BrandGrid';\n import { NewsSection } from '@/modules/home/NewsSection';\n-import { mockPCGamingProducts } from '@/data';\n \n export const HomePage: React.FC = () => {\n   return (\n     <>\n@@ -18,9 +17,8 @@\n       <FlashSale />\n       <ProductGrid\n         title=\"PC Gaming bán chạy\"\n         viewAllLink=\"/products\"\n-        mockData={mockPCGamingProducts}\n       />\n       <BuildPCBanner />\n       <BrandGrid />\n       <NewsSection />\n"
+                },
+                {
+                    "date": 1765541851780,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -17,42 +17,14 @@\n       <FlashSale />\n       <ProductGrid\n         title=\"PC Gaming bán chạy\"\n         viewAllLink=\"/products\"\n+        useTopSelling={true}\n+        limit={5}\n       />\n       <BuildPCBanner />\n       <BrandGrid />\n       <NewsSection />\n     </>\n   );\n };\n \n-import React from 'react';\n-import { HeroBanner } from '@/modules/home/HeroBanner';\n-import { Features } from '@/modules/home/Features';\n-import { CategoryGrid } from '@/modules/home/CategoryGrid';\n-import { FlashSale } from '@/modules/home/FlashSale';\n-import { ProductGrid } from '@/modules/home/ProductGrid';\n-import { BuildPCBanner } from '@/modules/home/BuildPCBanner';\n-import { BrandGrid } from '@/modules/home/BrandGrid';\n-// import { NewsSection } from '@/modules/home/NewsSection';\n-import { mockPCGamingProducts } from '@/data';\n-\n-export const HomePage: React.FC = () => {\n-  return (\n-    <>\n-      <HeroBanner />\n-      <Features />\n-      <CategoryGrid />\n-      <FlashSale />\n-      <ProductGrid\n-        title=\"PC Gaming bán chạy\"\n-        viewAllLink=\"/products\"\n-        mockData={mockPCGamingProducts}\n-      />\n-      <BuildPCBanner />\n-      <BrandGrid />\n-      <NewsSection />\n-    </>\n-  );\n-};\n-\n"
+                },
+                {
+                    "date": 1765542598432,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -19,8 +19,9 @@\n         title=\"PC Gaming bán chạy\"\n         viewAllLink=\"/products\"\n         useTopSelling={true}\n         limit={5}\n+        categoryId={1} // Category ID for PC Gaming\n       />\n       <BuildPCBanner />\n       <BrandGrid />\n       <NewsSection />\n"
+                },
+                {
+                    "date": 1765545242537,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,33 @@\n+import React, { useRef } from 'react';\n+import { HeroBanner } from '@/modules/home/HeroBanner';\n+import { Features } from '@/modules/home/Features';\n+import { CategoryGrid } from '@/modules/home/CategoryGrid';\n+import { FlashSale } from '@/modules/home/FlashSale';\n+import { ProductGrid } from '@/modules/home/ProductGrid';\n+import { BuildPCBanner } from '@/modules/home/BuildPCBanner';\n+import { BrandGrid } from '@/modules/home/BrandGrid';\n+import { NewsSection } from '@/modules/home/NewsSection';\n+\n+export const HomePage: React.FC = () => {\n+  const flashSaleRef = useRef<HTMLElement>(null);\n+\n+  return (\n+    <>\n+      <HeroBanner />\n+      <Features />\n+      <CategoryGrid />\n+      <FlashSale ref={flashSaleRef} />\n+      <ProductGrid\n+        title=\"PC Gaming bán chạy\"\n+        viewAllLink=\"/products\"\n+        useTopSelling={true}\n+        limit={5}\n+        categoryId={1} // Category ID for PC Gaming\n+      />\n+      <BuildPCBanner />\n+      <BrandGrid />\n+      <NewsSection />\n+    </>\n+  );\n+};\n+\n"
+                },
+                {
+                    "date": 1765545255780,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,41 @@\n+import React, { useRef, useEffect } from 'react';\n+import { HeroBanner } from '@/modules/home/HeroBanner';\n+import { Features } from '@/modules/home/Features';\n+import { CategoryGrid } from '@/modules/home/CategoryGrid';\n+import { FlashSale } from '@/modules/home/FlashSale';\n+import { ProductGrid } from '@/modules/home/ProductGrid';\n+import { BuildPCBanner } from '@/modules/home/BuildPCBanner';\n+import { BrandGrid } from '@/modules/home/BrandGrid';\n+import { NewsSection } from '@/modules/home/NewsSection';\n+import { useScrollToSection } from '@/hooks/useScrollToSection';\n+\n+export const HomePage: React.FC = () => {\n+  const flashSaleRef = useRef<HTMLElement>(null);\n+  const { registerSection } = useScrollToSection();\n+\n+  useEffect(() => {\n+    if (flashSaleRef.current) {\n+      registerSection('flashSale', flashSaleRef.current);\n+    }\n+  }, [registerSection]);\n+\n+  return (\n+    <>\n+      <HeroBanner />\n+      <Features />\n+      <CategoryGrid />\n+      <FlashSale ref={flashSaleRef} />\n+      <ProductGrid\n+        title=\"PC Gaming bán chạy\"\n+        viewAllLink=\"/products\"\n+        useTopSelling={true}\n+        limit={5}\n+        categoryId={1} // Category ID for PC Gaming\n+      />\n+      <BuildPCBanner />\n+      <BrandGrid />\n+      <NewsSection />\n+    </>\n+  );\n+};\n+\n"
+                },
+                {
+                    "date": 1765545413294,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,13 +6,13 @@\n import { ProductGrid } from '@/modules/home/ProductGrid';\n import { BuildPCBanner } from '@/modules/home/BuildPCBanner';\n import { BrandGrid } from '@/modules/home/BrandGrid';\n import { NewsSection } from '@/modules/home/NewsSection';\n-import { useScrollToSection } from '@/hooks/useScrollToSection';\n+import { useScroll } from '@/context/ScrollContext';\n \n export const HomePage: React.FC = () => {\n   const flashSaleRef = useRef<HTMLElement>(null);\n-  const { registerSection } = useScrollToSection();\n+  const { registerSection } = useScroll();\n \n   useEffect(() => {\n     if (flashSaleRef.current) {\n       registerSection('flashSale', flashSaleRef.current);\n"
+                },
+                {
+                    "date": 1765545637184,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,31 +1,23 @@\n-import React, { useRef, useEffect } from 'react';\n+import React from 'react';\n import { HeroBanner } from '@/modules/home/HeroBanner';\n import { Features } from '@/modules/home/Features';\n import { CategoryGrid } from '@/modules/home/CategoryGrid';\n import { FlashSale } from '@/modules/home/FlashSale';\n import { ProductGrid } from '@/modules/home/ProductGrid';\n import { BuildPCBanner } from '@/modules/home/BuildPCBanner';\n import { BrandGrid } from '@/modules/home/BrandGrid';\n import { NewsSection } from '@/modules/home/NewsSection';\n-import { useScroll } from '@/context/ScrollContext';\n \n+\n export const HomePage: React.FC = () => {\n-  const flashSaleRef = useRef<HTMLElement>(null);\n-  const { registerSection } = useScroll();\n \n-  useEffect(() => {\n-    if (flashSaleRef.current) {\n-      registerSection('flashSale', flashSaleRef.current);\n-    }\n-  }, [registerSection]);\n-\n   return (\n     <>\n       <HeroBanner />\n       <Features />\n       <CategoryGrid />\n-      <FlashSale ref={flashSaleRef} />\n+      <FlashSale />\n       <ProductGrid\n         title=\"PC Gaming bán chạy\"\n         viewAllLink=\"/products\"\n         useTopSelling={true}\n"
+                }
+            ],
+            "date": 1764843570081,
+            "name": "Commit-0",
+            "content": "import React from 'react';\nimport { HeroBanner } from '@/modules/home/HeroBanner';\nimport { Features } from '@/modules/home/Features';\nimport { CategoryGrid } from '@/modules/home/CategoryGrid';\nimport { FlashSale } from '@/modules/home/FlashSale';\nimport { ProductGrid } from '@/modules/home/ProductGrid';\nimport { BuildPCBanner } from '@/modules/home/BuildPCBanner';\nimport { BrandGrid } from '@/modules/home/BrandGrid';\nimport { NewsSection } from '@/modules/home/NewsSection';\nimport { mockPCGamingProducts } from '@/data';\n\nexport const HomePage: React.FC = () => {\n  return (\n    <>\n      <HeroBanner />\n      <Features />\n      <CategoryGrid />\n      <FlashSale />\n      <ProductGrid\n        title=\"PC Gaming bán chạy\"\n        viewAllLink=\"/products\"\n        mockData={mockPCGamingProducts}\n      />\n      <BuildPCBanner />\n      <BrandGrid />\n      {/* <NewsSection /> */}\n    </>\n  );\n};\n\n"
+        }
+    ]
+}

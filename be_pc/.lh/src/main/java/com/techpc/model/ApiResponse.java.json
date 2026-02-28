@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/main/java/com/techpc/model/ApiResponse.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1764742656273,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764743074032,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,7 @@\n package com.techpc.model;\n \n+import com.fasterxml.jackson.annotation.JsonProperty;\n import lombok.AllArgsConstructor;\n import lombok.Builder;\n import lombok.Data;\n import lombok.NoArgsConstructor;\n"
+                }
+            ],
+            "date": 1764742656273,
+            "name": "Commit-0",
+            "content": "package com.techpc.model;\n\nimport com.fasterxml.jackson.annotation.JsonProperty;\nimport lombok.AllArgsConstructor;\nimport lombok.Builder;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\n@Builder\npublic class ApiResponse<T> {\n\n    private Boolean success;\n\n    private String message;\n\n    private Integer statusCode;\n\n    private T data;\n}\n"
+        }
+    ]
+}

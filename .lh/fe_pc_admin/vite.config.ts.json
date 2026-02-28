@@ -1,0 +1,38 @@
+{
+    "sourceFile": "fe_pc_admin/vite.config.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 5,
+            "patches": [
+                {
+                    "date": 1766494647475,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766495342324,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,12 @@\n import { defineConfig } from 'vite'\n import react from '@vitejs/plugin-react'\n import path from 'path'\n+import { fileURLToPath } from 'url'\n \n+const __filename = fileURLToPath(import.meta.url)\n+const __dirname = path.dirname(__filename)\n+\n // https://vitejs.dev/config/\n export default defineConfig({\n   plugins: [react()],\n   resolve: {\n"
+                },
+                {
+                    "date": 1766495365270,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,11 +1,12 @@\n import { defineConfig } from 'vite'\n import react from '@vitejs/plugin-react'\n import path from 'path'\n import { fileURLToPath } from 'url'\n+import { dirname } from 'path'\n \n const __filename = fileURLToPath(import.meta.url)\n-const __dirname = path.dirname(__filename)\n+const __dirname = dirname(__filename)\n \n // https://vitejs.dev/config/\n export default defineConfig({\n   plugins: [react()],\n"
+                },
+                {
+                    "date": 1766495465578,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -22,8 +22,13 @@\n   },\n   server: {\n     port: 5173,\n     open: true,\n+    headers: {\n+      'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',\n+      'Pragma': 'no-cache',\n+      'Expires': '0'\n+    },\n     proxy: {\n       '/api': {\n         target: 'http://localhost:8080',\n         changeOrigin: true,\n"
+                },
+                {
+                    "date": 1766495763833,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -32,9 +32,9 @@\n       '/api': {\n         target: 'http://localhost:8080',\n         changeOrigin: true,\n         secure: false,\n-        rewrite: (path) => path.replace(/^\\/api/, '')\n+        rewrite: (path) => path.replace(/^\\/api/, '/api')\n       }\n     }\n   },\n })\n"
+                },
+                {
+                    "date": 1766496088920,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -32,9 +32,10 @@\n       '/api': {\n         target: 'http://localhost:8080',\n         changeOrigin: true,\n         secure: false,\n-        rewrite: (path) => path.replace(/^\\/api/, '/api')\n+        // Không cần rewrite path vì chúng ta muốn giữ nguyên /api\n+        // rewrite: (path) => path.replace(/^\\/api/, '')\n       }\n     }\n   },\n })\n"
+                }
+            ],
+            "date": 1766494647475,
+            "name": "Commit-0",
+            "content": "import { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\nimport path from 'path'\n\n// https://vitejs.dev/config/\nexport default defineConfig({\n  plugins: [react()],\n  resolve: {\n    alias: {\n      '@': path.resolve(__dirname, './src'),\n      '@components': path.resolve(__dirname, './src/components'),\n      '@modules': path.resolve(__dirname, './src/modules'),\n      '@types': path.resolve(__dirname, './src/types'),\n      '@mock': path.resolve(__dirname, './src/mock'),\n      '@layout': path.resolve(__dirname, './src/layout'),\n    },\n  },\n  server: {\n    port: 5173,\n    open: true,\n    proxy: {\n      '/api': {\n        target: 'http://localhost:8080',\n        changeOrigin: true,\n        secure: false,\n        rewrite: (path) => path.replace(/^\\/api/, '')\n      }\n    }\n  },\n})\n\n"
+        }
+    ]
+}

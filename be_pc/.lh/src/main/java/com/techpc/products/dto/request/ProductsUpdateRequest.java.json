@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/main/java/com/techpc/products/dto/request/ProductsUpdateRequest.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1764750494661,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764752240227,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,7 @@\n package com.techpc.products.dto.request;\n \n+import com.fasterxml.jackson.databind.ObjectMapper;\n import lombok.Getter;\n import lombok.Setter;\n \n import java.math.BigDecimal;\n@@ -13,10 +14,11 @@\n     private Integer categoryId;\n     private Integer brandId;\n     private String productName;\n     private String productCode;\n+    private String slug;\n     private String description;\n-    private String specifications;\n+    private Object specifications; // Can be Object or String\n     private BigDecimal price;\n     private BigDecimal discountPrice;\n     private Integer quantity;\n     private String sku;\n@@ -24,5 +26,27 @@\n     private Integer viewCount; // optional\n     private Integer salesCount; // optional\n     private BigDecimal rating; // optional (0-5, scale 2)\n     private Boolean isActive;\n+\n+    /**\n+     * Convert specifications to JSON string if it's an object\n+     */\n+    public String getSpecificationsAsJson() {\n+        if (specifications == null) {\n+            return null;\n+        }\n+\n+        // If it's already a string, return as is\n+        if (specifications instanceof String) {\n+            return (String) specifications;\n+        }\n+\n+        // If it's an object (Map), convert to JSON string\n+        try {\n+            ObjectMapper mapper = new ObjectMapper();\n+            return mapper.writeValueAsString(specifications);\n+        } catch (Exception e) {\n+            return null;\n+        }\n+    }\n }\n"
+                },
+                {
+                    "date": 1764752517509,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -14,9 +14,8 @@\n     private Integer categoryId;\n     private Integer brandId;\n     private String productName;\n     private String productCode;\n-    private String slug;\n     private String description;\n     private Object specifications; // Can be Object or String\n     private BigDecimal price;\n     private BigDecimal discountPrice;\n"
+                }
+            ],
+            "date": 1764750494661,
+            "name": "Commit-0",
+            "content": "package com.techpc.products.dto.request;\n\nimport lombok.Getter;\nimport lombok.Setter;\n\nimport java.math.BigDecimal;\n\n@Getter\n@Setter\npublic class ProductsUpdateRequest {\n    private Long productId;\n    private Integer storeId;\n    private Integer categoryId;\n    private Integer brandId;\n    private String productName;\n    private String productCode;\n    private String description;\n    private String specifications;\n    private BigDecimal price;\n    private BigDecimal discountPrice;\n    private Integer quantity;\n    private String sku;\n    private String featuredImage;\n    private Integer viewCount; // optional\n    private Integer salesCount; // optional\n    private BigDecimal rating; // optional (0-5, scale 2)\n    private Boolean isActive;\n}\n\n"
+        }
+    ]
+}

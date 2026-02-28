@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/data/categories.mock.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764729468330,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764729468330,
+            "name": "Commit-0",
+            "content": "import { Category } from '@/types/category';\n\nexport const mockCategories: Category[] = [\n  {\n    id: '1',\n    name: 'PC Gaming',\n    icon: 'monitor',\n    color: '#ef4444',\n    description: 'Máy tính gaming hiệu năng cao',\n    productCount: 245,\n    image: 'https://via.placeholder.com/150?text=PC+Gaming',\n  },\n  {\n    id: '2',\n    name: 'Laptop',\n    icon: 'laptop',\n    color: '#3b82f6',\n    description: 'Laptop chính hãng các thương hiệu',\n    productCount: 189,\n    image: 'https://via.placeholder.com/150?text=Laptop',\n  },\n  {\n    id: '3',\n    name: 'Màn hình',\n    icon: 'tv',\n    color: '#a855f7',\n    description: 'Màn hình máy tính chất lượng cao',\n    productCount: 156,\n    image: 'https://via.placeholder.com/150?text=Man+hinh',\n  },\n  {\n    id: '4',\n    name: 'CPU',\n    icon: 'cpu',\n    color: '#22c55e',\n    description: 'Bộ xử lý Intel, AMD',\n    productCount: 87,\n    image: 'https://via.placeholder.com/150?text=CPU',\n  },\n  {\n    id: '5',\n    name: 'VGA',\n    icon: 'circuitboard',\n    color: '#f59e0b',\n    description: 'Card đồ họa NVIDIA, AMD',\n    productCount: 124,\n    image: 'https://via.placeholder.com/150?text=VGA',\n  },\n  {\n    id: '6',\n    name: 'RAM',\n    icon: 'memorystick',\n    color: '#8b5cf6',\n    description: 'Bộ nhớ RAM DDR4, DDR5',\n    productCount: 203,\n    image: 'https://via.placeholder.com/150?text=RAM',\n  },\n  {\n    id: '7',\n    name: 'SSD',\n    icon: 'harddrive',\n    color: '#14b8a6',\n    description: 'Ổ cứng SSD NVMe, SATA',\n    productCount: 178,\n    image: 'https://via.placeholder.com/150?text=SSD',\n  },\n  {\n    id: '8',\n    name: 'Bàn phím',\n    icon: 'keyboard',\n    color: '#ef4444',\n    description: 'Bàn phím cơ, không dây',\n    productCount: 142,\n    image: 'https://via.placeholder.com/150?text=Ban+phim',\n  },\n  {\n    id: '9',\n    name: 'Chuột',\n    icon: 'mouse',\n    color: '#3b82f6',\n    description: 'Chuột gaming, văn phòng',\n    productCount: 165,\n    image: 'https://via.placeholder.com/150?text=Chuot',\n  },\n  {\n    id: '10',\n    name: 'Tai nghe',\n    icon: 'headphones',\n    color: '#f59e0b',\n    description: 'Tai nghe gaming, âm thanh',\n    productCount: 198,\n    image: 'https://via.placeholder.com/150?text=Tai+nghe',\n  },\n  {\n    id: '11',\n    name: 'Linh kiện',\n    icon: 'circuitboard',\n    color: '#06b6d4',\n    description: 'Linh kiện máy tính chất lượng',\n    productCount: 312,\n    image: 'https://via.placeholder.com/150?text=Linh+kien',\n  },\n  {\n    id: '12',\n    name: 'Gaming Gear',\n    icon: 'gamepad2',\n    color: '#ec4899',\n    description: 'Thiết bị gaming chuyên dụng',\n    productCount: 267,\n    image: 'https://via.placeholder.com/150?text=Gaming+Gear',\n  },\n  {\n    id: '13',\n    name: 'Phụ kiện',\n    icon: 'package',\n    color: '#6366f1',\n    description: 'Phụ kiện máy tính đa dạng',\n    productCount: 289,\n    image: 'https://via.placeholder.com/150?text=Phu+kien',\n  },\n  {\n    id: '14',\n    name: 'Flash Sale',\n    icon: 'zap',\n    color: '#fbbf24',\n    description: 'Khuyến mãi giảm giá đặc biệt',\n    productCount: 156,\n    image: 'https://via.placeholder.com/150?text=Flash+Sale',\n  },\n];\n\n"
+        }
+    ]
+}

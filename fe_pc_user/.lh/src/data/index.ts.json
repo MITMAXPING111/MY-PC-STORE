@@ -1,0 +1,38 @@
+{
+    "sourceFile": "src/data/index.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 5,
+            "patches": [
+                {
+                    "date": 1764685524875,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1764687021874,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,4 +1,4 @@\n export { mockCategories } from './categories.mock';\n-export { mockFlashSaleProducts } from './products.mock';\n+export { mockFlashSaleProducts, mockPCGamingProducts } from './products.mock';\n \n \n"
+                },
+                {
+                    "date": 1764687254007,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,4 +1,6 @@\n export { mockCategories } from './categories.mock';\n export { mockFlashSaleProducts, mockPCGamingProducts } from './products.mock';\n+export { mockBrands } from './brands.mock';\n+export { mockArticles } from './articles.mock';\n \n \n"
+                },
+                {
+                    "date": 1764688541928,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,16 @@\n export { mockCategories } from './categories.mock';\n export { mockFlashSaleProducts, mockPCGamingProducts } from './products.mock';\n export { mockBrands } from './brands.mock';\n export { mockArticles } from './articles.mock';\n+export { mockReviews } from './reviews.mock';\n+export { mockOrders } from './orders.mock';\n+export { mockCustomers, mockAddresses } from './customers.mock';\n+export { mockUsers, mockCurrentUser } from './users.mock';\n+export { mockPromotions } from './promotions.mock';\n+export { mockCoupons } from './coupons.mock';\n+export { mockStores } from './stores.mock';\n+export { mockNotifications } from './notifications.mock';\n+export { mockShippingMethods } from './shipping.mock';\n+export { mockPaymentMethods, mockPayments } from './payments.mock';\n \n \n"
+                },
+                {
+                    "date": 1764730130554,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,12 @@\n export { mockCategories } from './categories.mock';\n-export { mockFlashSaleProducts, mockPCGamingProducts } from './products.mock';\n+export {\n+  mockFlashSaleProducts,\n+  mockPCGamingProducts,\n+  mockLaptopProducts,\n+  mockMonitorProducts,\n+  mockAccessoryProducts,\n+} from './products.mock';\n export { mockBrands } from './brands.mock';\n export { mockArticles } from './articles.mock';\n export { mockReviews } from './reviews.mock';\n export { mockOrders } from './orders.mock';\n"
+                },
+                {
+                    "date": 1764730847996,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -18,5 +18,10 @@\n export { mockNotifications } from './notifications.mock';\n export { mockShippingMethods } from './shipping.mock';\n export { mockPaymentMethods, mockPayments } from './payments.mock';\n \n+// Added for Build PC, Wishlist, Cart\n+export { mockBuildPartOptions, mockRecommendedBuilds } from './buildpc.mock';\n+export { mockWishlistProducts } from './wishlist.mock';\n+export { mockCartItems, mockCartSummary } from './cart.mock';\n \n+\n"
+                }
+            ],
+            "date": 1764685524875,
+            "name": "Commit-0",
+            "content": "export { mockCategories } from './categories.mock';\nexport { mockFlashSaleProducts } from './products.mock';\n\n\n"
+        }
+    ]
+}

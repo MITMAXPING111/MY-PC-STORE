@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/main/java/com/techpc/clinics/dto/request/ClinicsPagingRequest.java",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1764742551161,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1764742551161,
+            "name": "Commit-0",
+            "content": "package com.techpc.clinics.dto.request;\n\nimport lombok.Getter;\nimport lombok.Setter;\n\n@Getter\n@Setter\npublic class ClinicsPagingRequest {\n    private Integer pageNumber = 1;\n    private Integer pageSize = 10;\n}\n\n"
+        }
+    ]
+}
